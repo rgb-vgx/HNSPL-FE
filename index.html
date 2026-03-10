@@ -1,0 +1,1713 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hanoi Super League — Giải Bóng Bàn Hà Nội</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Russo+One&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <style>
+    /* ─── Design Tokens ─────────────────────────────────────────────────── */
+    :root {
+      --navy:         #001F5B;
+      --navy-dark:    #001040;
+      --navy-mid:     #002880;
+      --red:          #D32F2F;
+      --red-light:    #EF5350;
+      --orange:       #F97316;
+      --orange-glow:  #FF9500;
+      --bg:           #050D1F;
+      --bg-card:      #0A1628;
+      --bg-card-2:    #0D1F3C;
+      --border:       rgba(255,255,255,0.08);
+      --border-glow:  rgba(249,115,22,0.4);
+      --text-primary: #F0F4FF;
+      --text-muted:   #7A8BB5;
+      --text-dim:     #3D5080;
+      --gold:         #F5C518;
+      --silver:       #A8B2C3;
+      --bronze:       #CD7F32;
+      --green:        #22C55E;
+      --gap-section:  80px;
+      --gap-block:    48px;
+      --radius-card:  12px;
+      --radius-btn:   8px;
+      --transition:   200ms cubic-bezier(0.4,0,0.2,1);
+    }
+
+    /* ─── Reset & Base ──────────────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Chakra Petch', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4, h5 { font-family: 'Russo One', sans-serif; line-height: 1.1; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    button { cursor: pointer; font-family: 'Chakra Petch', sans-serif; border: none; outline: none; }
+    ul { list-style: none; }
+
+    /* ─── Utility ───────────────────────────────────────────────────────── */
+    .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+    .section    { padding: var(--gap-section) 0; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 12px; border-radius: 100px; font-size: 11px;
+      font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+    }
+    .badge--live   { background: rgba(239,83,80,.15); color: var(--red-light); border: 1px solid rgba(239,83,80,.3); }
+    .badge--new    { background: rgba(249,115,22,.12); color: var(--orange); border: 1px solid rgba(249,115,22,.3); }
+    .badge--season { background: rgba(0,40,128,.5); color: #6EA8FF; border: 1px solid rgba(110,168,255,.2); }
+    .badge--win    { background: rgba(34,197,94,.12); color: var(--green); border: 1px solid rgba(34,197,94,.25); }
+    .badge--loss   { background: rgba(239,83,80,.1); color: var(--red-light); border: 1px solid rgba(239,83,80,.2); }
+    .tag {
+      display: inline-block; padding: 2px 8px; border-radius: 4px;
+      font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em;
+    }
+
+    /* ─── Noise Texture Overlay ─────────────────────────────────────────── */
+    .noise::after {
+      content: ''; position: absolute; inset: 0; pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+      opacity: 0.4;
+    }
+
+    /* ─── Nav ───────────────────────────────────────────────────────────── */
+    .nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: 64px;
+      background: rgba(5,13,31,0.85);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      transition: background var(--transition);
+    }
+    .nav__inner {
+      height: 100%; display: flex; align-items: center; justify-content: space-between;
+    }
+    .nav__logo {
+      display: flex; align-items: center; gap: 12px;
+    }
+    .nav__logo-icon {
+      width: 36px; height: 36px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--red) 0%, var(--navy-mid) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px; font-weight: 900; color: #fff;
+    }
+    .nav__logo-text { font-family: 'Russo One', sans-serif; font-size: 18px; }
+    .nav__logo-text span { color: var(--orange); }
+    .nav__links {
+      display: flex; align-items: center; gap: 2px;
+    }
+    .nav__link {
+      padding: 8px 14px; border-radius: 8px; font-size: 13px; font-weight: 500;
+      color: var(--text-muted); transition: all var(--transition);
+      letter-spacing: .04em;
+    }
+    .nav__link:hover, .nav__link--active {
+      color: var(--text-primary);
+      background: rgba(255,255,255,0.06);
+    }
+    .nav__link--active { color: var(--orange); }
+    .nav__actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 9px 18px; border-radius: var(--radius-btn); font-size: 13px;
+      font-weight: 600; letter-spacing: .04em; transition: all var(--transition);
+      cursor: pointer;
+    }
+    .btn--ghost {
+      background: transparent; color: var(--text-muted); border: 1px solid var(--border);
+    }
+    .btn--ghost:hover { background: rgba(255,255,255,.06); color: var(--text-primary); border-color: rgba(255,255,255,.15); }
+    .btn--primary {
+      background: var(--orange); color: #fff; border: 1px solid transparent;
+      box-shadow: 0 0 24px rgba(249,115,22,.35);
+    }
+    .btn--primary:hover {
+      background: var(--orange-glow);
+      box-shadow: 0 0 40px rgba(249,115,22,.5);
+      transform: translateY(-1px);
+    }
+    .btn--outline {
+      background: transparent; color: var(--orange);
+      border: 1px solid rgba(249,115,22,.4);
+    }
+    .btn--outline:hover {
+      background: rgba(249,115,22,.1);
+      border-color: var(--orange);
+    }
+    .btn--red {
+      background: var(--red); color: #fff; border: 1px solid transparent;
+    }
+    .btn--red:hover { background: var(--red-light); transform: translateY(-1px); }
+    .nav__mobile-toggle { display: none; }
+
+    /* ─── Hero ──────────────────────────────────────────────────────────── */
+    .hero {
+      position: relative; min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding-top: 64px; overflow: hidden;
+    }
+    .hero__bg {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 40%, rgba(0,40,128,.5) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 40% at 20% 70%, rgba(211,47,47,.25) 0%, transparent 50%),
+        radial-gradient(ellipse 60% 60% at 50% 0%, rgba(249,115,22,.06) 0%, transparent 50%),
+        var(--bg);
+    }
+    .hero__grid {
+      position: absolute; inset: 0; z-index: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse at center, black 20%, transparent 80%);
+    }
+    .hero__content {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center;
+      padding: 80px 0;
+    }
+    .hero__eyebrow {
+      display: flex; align-items: center; gap: 12px; margin-bottom: 20px;
+    }
+    .hero__eyebrow-line { width: 40px; height: 2px; background: var(--orange); }
+    .hero__eyebrow-text {
+      font-size: 11px; font-weight: 700; letter-spacing: .15em;
+      text-transform: uppercase; color: var(--orange);
+    }
+    .hero__title {
+      font-size: clamp(40px, 5vw, 72px);
+      letter-spacing: -.02em;
+      line-height: 1.0;
+      margin-bottom: 24px;
+    }
+    .hero__title--accent { color: var(--orange); display: block; }
+    .hero__title--red { color: var(--red-light); }
+    .hero__desc {
+      font-size: 16px; color: var(--text-muted); line-height: 1.7; max-width: 440px;
+      margin-bottom: 36px;
+    }
+    .hero__actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .hero__stats {
+      display: flex; gap: 32px; margin-top: 48px; padding-top: 32px;
+      border-top: 1px solid var(--border);
+    }
+    .hero__stat-value {
+      font-family: 'Russo One', sans-serif;
+      font-size: 32px; color: var(--text-primary);
+    }
+    .hero__stat-label { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; }
+
+    /* Match Card (Hero right side) */
+    .hero__match-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      position: relative;
+    }
+    .hero__match-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, var(--red), var(--orange));
+    }
+    .match-card__header {
+      padding: 16px 20px;
+      background: rgba(255,255,255,.03);
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .match-card__title { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
+    .match-card__body { padding: 28px 24px; }
+    .match-card__teams {
+      display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;
+    }
+    .match-card__team { text-align: center; }
+    .match-card__team-avatar {
+      width: 64px; height: 64px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy-mid), var(--navy-dark));
+      border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 10px;
+      font-family: 'Russo One', sans-serif;
+      font-size: 20px; color: var(--text-primary);
+    }
+    .match-card__team-name { font-weight: 700; font-size: 14px; margin-bottom: 4px; }
+    .match-card__team-sub { font-size: 11px; color: var(--text-muted); }
+    .match-card__vs {
+      font-family: 'Russo One', sans-serif;
+      font-size: 13px; color: var(--text-dim);
+      letter-spacing: .15em;
+    }
+    .match-card__score {
+      display: flex; align-items: center; gap: 12px; justify-content: center; margin-bottom: 8px;
+    }
+    .match-card__score-num {
+      font-family: 'Russo One', sans-serif;
+      font-size: 48px; color: var(--text-primary);
+    }
+    .match-card__score-sep { font-family: 'Russo One', sans-serif; font-size: 24px; color: var(--text-dim); }
+    .match-card__sub-matches { display: flex; flex-direction: column; gap: 6px; }
+    .sub-match {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px; border-radius: 8px;
+      background: rgba(255,255,255,.03);
+      border: 1px solid transparent; font-size: 12px;
+      transition: all var(--transition);
+    }
+    .sub-match:hover { background: rgba(255,255,255,.06); border-color: var(--border); }
+    .sub-match__label { color: var(--text-muted); }
+    .sub-match__result { display: flex; align-items: center; gap: 8px; font-weight: 600; }
+    .sub-match__score { color: var(--text-primary); }
+    .sub-match--win .sub-match__score { color: var(--green); }
+    .sub-match--loss .sub-match__score { color: var(--red-light); }
+    .match-card__footer {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; color: var(--text-muted);
+    }
+    .match-card__footer-meta { display: flex; align-items: center; gap: 6px; }
+
+    /* ─── Marquee ───────────────────────────────────────────────────────── */
+    .marquee-strip {
+      background: var(--red);
+      padding: 10px 0; overflow: hidden;
+      border-top: 1px solid rgba(255,255,255,.1);
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .marquee-track {
+      display: flex; gap: 0;
+      animation: marquee 24s linear infinite;
+      white-space: nowrap;
+    }
+    .marquee-item {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 0 32px; font-size: 12px; font-weight: 700;
+      letter-spacing: .12em; text-transform: uppercase; color: rgba(255,255,255,.9);
+    }
+    .marquee-item__dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.5); }
+    @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @media (prefers-reduced-motion: reduce) { .marquee-track { animation: none; } }
+
+    /* ─── Section Header ────────────────────────────────────────────────── */
+    .section-header { margin-bottom: 40px; }
+    .section-header__eyebrow {
+      display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+    }
+    .section-header__line { width: 28px; height: 2px; background: var(--orange); }
+    .section-header__label {
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .12em; color: var(--orange);
+    }
+    .section-header__title { font-size: clamp(24px, 3vw, 38px); margin-bottom: 10px; }
+    .section-header__desc { font-size: 15px; color: var(--text-muted); max-width: 520px; }
+
+    /* ─── Standings Table ───────────────────────────────────────────────── */
+    .standings-grid { display: grid; grid-template-columns: 1fr 380px; gap: 24px; }
+    .card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-card); overflow: hidden;
+    }
+    .card__header {
+      padding: 16px 20px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .card__header-left { display: flex; align-items: center; gap: 10px; }
+    .card__title { font-size: 14px; font-weight: 700; letter-spacing: .04em; }
+    .card__subtitle { font-size: 12px; color: var(--text-muted); }
+    .standings-table { width: 100%; border-collapse: collapse; }
+    .standings-table th {
+      padding: 10px 16px; text-align: left; font-size: 10px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: .1em; color: var(--text-dim);
+      background: rgba(255,255,255,.02);
+      border-bottom: 1px solid var(--border);
+    }
+    .standings-table td {
+      padding: 12px 16px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,.04);
+      vertical-align: middle;
+    }
+    .standings-table tr:last-child td { border-bottom: none; }
+    .standings-table tr:hover td { background: rgba(255,255,255,.03); }
+    .standings-table tr.top-3 td:first-child { position: relative; }
+    .team-rank {
+      width: 28px; height: 28px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Russo One', sans-serif; font-size: 13px;
+      border: 1.5px solid var(--border);
+    }
+    .team-rank--1 { background: rgba(245,197,24,.15); color: var(--gold); border-color: rgba(245,197,24,.4); }
+    .team-rank--2 { background: rgba(168,178,195,.12); color: var(--silver); border-color: rgba(168,178,195,.35); }
+    .team-rank--3 { background: rgba(205,127,50,.12); color: var(--bronze); border-color: rgba(205,127,50,.35); }
+    .team-info { display: flex; align-items: center; gap: 10px; }
+    .team-avatar-sm {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--navy-mid), var(--navy-dark));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Russo One', sans-serif; font-size: 12px;
+      color: var(--text-primary); border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .team-name { font-weight: 600; font-size: 13px; }
+    .team-name-sub { font-size: 11px; color: var(--text-muted); }
+    .pts { font-family: 'Russo One', sans-serif; font-size: 16px; color: var(--orange); }
+    .form-dots { display: flex; gap: 3px; }
+    .form-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+    }
+    .form-dot--w { background: var(--green); }
+    .form-dot--l { background: var(--red); }
+    .form-dot--d { background: var(--text-dim); }
+    .num-cell { text-align: center; color: var(--text-muted); font-size: 13px; }
+
+    /* ─── Mini Fixtures (card right) ───────────────────────────────────── */
+    .fixture-list { padding: 8px 0; }
+    .fixture-item {
+      padding: 12px 20px; border-bottom: 1px solid rgba(255,255,255,.04);
+      transition: background var(--transition);
+    }
+    .fixture-item:last-child { border-bottom: none; }
+    .fixture-item:hover { background: rgba(255,255,255,.03); }
+    .fixture-item__date { font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-dim); margin-bottom: 8px; }
+    .fixture-item__match {
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .fixture-item__team { font-size: 13px; font-weight: 600; }
+    .fixture-item__score {
+      font-family: 'Russo One', sans-serif;
+      font-size: 15px; color: var(--text-primary);
+      padding: 4px 10px; background: rgba(255,255,255,.06);
+      border-radius: 6px; min-width: 52px; text-align: center;
+    }
+    .fixture-item__score--upcoming { color: var(--text-dim); font-size: 12px; }
+
+    /* ─── Player Rankings ───────────────────────────────────────────────── */
+    .players-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+    .player-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-card); padding: 20px;
+      transition: all 250ms ease;
+      position: relative; overflow: hidden;
+    }
+    .player-card::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--orange), transparent);
+      opacity: 0; transition: opacity var(--transition);
+    }
+    .player-card:hover { border-color: rgba(249,115,22,.35); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+    .player-card:hover::before { opacity: 1; }
+    .player-card__header { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 16px; }
+    .player-card__avatar {
+      width: 52px; height: 52px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy-mid), var(--red));
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Russo One', sans-serif; font-size: 18px; color: #fff;
+      border: 2px solid var(--border);
+      position: relative;
+    }
+    .player-card__rank-badge {
+      position: absolute; bottom: -4px; right: -4px;
+      width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; font-weight: 900; border: 1.5px solid var(--bg-card);
+    }
+    .rank-badge--1 { background: var(--gold); color: #000; }
+    .rank-badge--2 { background: var(--silver); color: #000; }
+    .rank-badge--3 { background: var(--bronze); color: #fff; }
+    .rank-badge--n  { background: var(--navy-mid); color: var(--text-muted); }
+    .player-card__name { font-weight: 700; font-size: 15px; margin-bottom: 2px; }
+    .player-card__club { font-size: 12px; color: var(--text-muted); }
+    .player-card__stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-bottom: 14px; }
+    .player-stat { text-align: center; padding: 8px; background: rgba(255,255,255,.03); border-radius: 8px; }
+    .player-stat__val { font-family: 'Russo One', sans-serif; font-size: 18px; display: block; }
+    .player-stat__val--orange { color: var(--orange); }
+    .player-stat__val--green  { color: var(--green); }
+    .player-stat__val--blue   { color: #6EA8FF; }
+    .player-stat__label { font-size: 9px; text-transform: uppercase; letter-spacing: .08em; color: var(--text-dim); }
+    .player-card__rank-info {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 8px 12px; background: rgba(255,255,255,.04); border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+    .rank-label { font-size: 11px; color: var(--text-muted); }
+    .rank-value { font-size: 13px; font-weight: 700; }
+    .rank-change { font-size: 11px; display: flex; align-items: center; gap: 2px; }
+    .rank-change--up   { color: var(--green); }
+    .rank-change--down { color: var(--red-light); }
+
+    /* ─── Match Schedule ────────────────────────────────────────────────── */
+    .schedule-filters { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 7px 16px; border-radius: 100px; font-size: 12px;
+      font-weight: 600; letter-spacing: .04em; transition: all var(--transition);
+      background: rgba(255,255,255,.05); color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .filter-btn:hover, .filter-btn.active {
+      background: rgba(249,115,22,.15); color: var(--orange);
+      border-color: rgba(249,115,22,.4);
+    }
+    .schedule-list { display: flex; flex-direction: column; gap: 12px; }
+    .schedule-item {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-card); padding: 20px 24px;
+      display: grid; grid-template-columns: 140px 1fr auto;
+      align-items: center; gap: 24px;
+      transition: all var(--transition);
+    }
+    .schedule-item:hover { border-color: rgba(255,255,255,.15); transform: translateX(4px); }
+    .schedule-item__date { }
+    .schedule-item__date-day { font-family: 'Russo One', sans-serif; font-size: 28px; }
+    .schedule-item__date-month { font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; }
+    .schedule-item__date-time { font-size: 13px; color: var(--orange); margin-top: 4px; }
+    .schedule-item__match { }
+    .schedule-item__teams {
+      display: flex; align-items: center; gap: 16px; margin-bottom: 10px;
+    }
+    .schedule-item__team-name { font-weight: 700; font-size: 15px; }
+    .schedule-item__sep {
+      font-size: 11px; font-weight: 700; color: var(--text-dim);
+      letter-spacing: .1em; padding: 3px 8px;
+      background: rgba(255,255,255,.05); border-radius: 4px;
+    }
+    .schedule-item__meta { display: flex; gap: 12px; }
+    .schedule-item__meta-item {
+      display: flex; align-items: center; gap: 5px;
+      font-size: 12px; color: var(--text-muted);
+    }
+    .schedule-item__actions { display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+    .schedule-item--upcoming { border-left: 3px solid var(--orange); }
+    .schedule-item--completed { border-left: 3px solid var(--green); }
+    .schedule-item--live { border-left: 3px solid var(--red); }
+
+    /* ─── Stats Section ─────────────────────────────────────────────────── */
+    .stats-section { background: var(--bg-card); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .stat-block {
+      padding: 48px 32px; text-align: center;
+      border-right: 1px solid var(--border);
+      transition: background var(--transition);
+    }
+    .stat-block:last-child { border-right: none; }
+    .stat-block:hover { background: rgba(249,115,22,.04); }
+    .stat-block__icon {
+      width: 48px; height: 48px; border-radius: 12px;
+      background: rgba(249,115,22,.12); border: 1px solid rgba(249,115,22,.2);
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 16px; color: var(--orange);
+    }
+    .stat-block__value {
+      font-family: 'Russo One', sans-serif;
+      font-size: 42px; line-height: 1; margin-bottom: 8px;
+    }
+    .stat-block__value span { color: var(--orange); }
+    .stat-block__label { font-size: 13px; color: var(--text-muted); text-transform: uppercase; letter-spacing: .08em; }
+
+    /* ─── Top Scorers ───────────────────────────────────────────────────── */
+    .scorers-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .scorer-row {
+      display: flex; align-items: center; gap: 12px;
+      padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.04);
+    }
+    .scorer-row:last-child { border-bottom: none; }
+    .scorer-rank { width: 32px; text-align: center; font-family: 'Russo One', sans-serif; font-size: 13px; color: var(--text-dim); }
+    .scorer-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Russo One', sans-serif; font-size: 14px; color: #fff;
+      flex-shrink: 0;
+    }
+    .scorer-info { flex: 1; }
+    .scorer-name { font-weight: 600; font-size: 14px; }
+    .scorer-team { font-size: 11px; color: var(--text-muted); }
+    .scorer-pts {
+      font-family: 'Russo One', sans-serif; font-size: 20px; color: var(--orange);
+    }
+    .scorer-bar-wrap { flex: 1; height: 4px; background: rgba(255,255,255,.08); border-radius: 2px; margin-left: 12px; }
+    .scorer-bar { height: 100%; background: linear-gradient(90deg, var(--orange), var(--red)); border-radius: 2px; }
+
+    /* ─── CTA Banner ────────────────────────────────────────────────────── */
+    .cta-banner {
+      position: relative; overflow: hidden;
+      border-radius: 20px;
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 50%, rgba(211,47,47,.4) 100%);
+      border: 1px solid rgba(110,168,255,.15);
+      padding: 60px 64px;
+      display: flex; align-items: center; justify-content: space-between; gap: 32px;
+    }
+    .cta-banner::before {
+      content: ''; position: absolute; inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+    .cta-ball {
+      position: absolute; right: -40px; top: -40px;
+      width: 200px; height: 200px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(249,115,22,.2) 0%, transparent 70%);
+    }
+    .cta-banner__content { position: relative; z-index: 1; }
+    .cta-banner__title { font-size: clamp(24px, 2.5vw, 36px); margin-bottom: 12px; }
+    .cta-banner__desc { font-size: 15px; color: rgba(255,255,255,.7); max-width: 480px; }
+    .cta-banner__actions { position: relative; z-index: 1; display: flex; gap: 12px; flex-shrink: 0; }
+
+    /* ─── Footer ────────────────────────────────────────────────────────── */
+    .footer {
+      padding: 60px 0 32px;
+      border-top: 1px solid var(--border);
+    }
+    .footer__grid {
+      display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px; margin-bottom: 48px;
+    }
+    .footer__brand { }
+    .footer__logo { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .footer__logo-icon {
+      width: 32px; height: 32px; border-radius: 8px;
+      background: linear-gradient(135deg, var(--red) 0%, var(--navy-mid) 100%);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 16px; font-weight: 900; color: #fff;
+    }
+    .footer__logo-text { font-family: 'Russo One', sans-serif; font-size: 16px; }
+    .footer__logo-text span { color: var(--orange); }
+    .footer__desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; max-width: 280px; }
+    .footer__col-title {
+      font-size: 12px; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; color: var(--text-primary); margin-bottom: 16px;
+    }
+    .footer__links { display: flex; flex-direction: column; gap: 10px; }
+    .footer__link { font-size: 13px; color: var(--text-muted); transition: color var(--transition); }
+    .footer__link:hover { color: var(--orange); }
+    .footer__bottom {
+      padding-top: 24px; border-top: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      font-size: 12px; color: var(--text-dim);
+    }
+    .footer__socials { display: flex; gap: 10px; }
+    .footer__social {
+      width: 34px; height: 34px; border-radius: 8px;
+      background: rgba(255,255,255,.05); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--text-muted); transition: all var(--transition);
+    }
+    .footer__social:hover { background: rgba(249,115,22,.12); color: var(--orange); border-color: rgba(249,115,22,.3); }
+
+    /* ─── Focus / Accessibility ─────────────────────────────────────────── */
+    :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+    /* ─── Scroll animation ──────────────────────────────────────────────── */
+    .fade-up { opacity: 0; transform: translateY(24px); transition: opacity 500ms ease, transform 500ms ease; }
+    .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+    /* ─── Responsive ────────────────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero__content    { grid-template-columns: 1fr; gap: 32px; }
+      .standings-grid   { grid-template-columns: 1fr; }
+      .scorers-grid     { grid-template-columns: 1fr; }
+      .stats-grid       { grid-template-columns: repeat(2, 1fr); }
+      .stat-block:nth-child(2) { border-right: none; }
+      .footer__grid     { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .cta-banner       { flex-direction: column; padding: 40px 32px; }
+    }
+    @media (max-width: 768px) {
+      :root { --gap-section: 56px; }
+      .nav__links    { display: none; }
+      .nav__mobile-toggle { display: flex; align-items: center; padding: 8px; color: var(--text-muted); }
+      .hero__stats   { gap: 20px; }
+      .players-grid  { grid-template-columns: 1fr; }
+      .schedule-item { grid-template-columns: 100px 1fr; }
+      .schedule-item__actions { grid-column: 1 / -1; flex-direction: row; }
+      .stats-grid    { grid-template-columns: repeat(2, 1fr); }
+      .footer__grid  { grid-template-columns: 1fr; }
+      .footer__bottom { flex-direction: column; gap: 16px; text-align: center; }
+    }
+    @media (max-width: 480px) {
+      .hero__actions { flex-direction: column; }
+      .hero__actions .btn { width: 100%; justify-content: center; }
+      .stats-grid { grid-template-columns: 1fr; }
+      .stat-block { border-right: none; border-bottom: 1px solid var(--border); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══════════════════════════════════════════════════════════════ -->
+<header role="banner">
+  <nav class="nav" aria-label="Điều hướng chính">
+    <div class="container">
+      <div class="nav__inner">
+        <a href="#" class="nav__logo" aria-label="Hanoi Super League - Trang chủ">
+          <div class="nav__logo-icon" aria-hidden="true">H</div>
+          <span class="nav__logo-text">HANOI <span>SUPER</span> LEAGUE</span>
+        </a>
+
+        <ul class="nav__links" role="list">
+          <li><a href="#standings" class="nav__link nav__link--active">Bảng Xếp Hạng</a></li>
+          <li><a href="#schedule"  class="nav__link">Lịch Thi Đấu</a></li>
+          <li><a href="#players"   class="nav__link">Cầu Thủ</a></li>
+          <li><a href="#stats"     class="nav__link">Thống Kê</a></li>
+          <li><a href="#news"      class="nav__link">Tin Tức</a></li>
+        </ul>
+
+        <div class="nav__actions">
+          <a href="#" class="btn btn--ghost" aria-label="Đăng nhập">Đăng Nhập</a>
+          <a href="#" class="btn btn--primary" aria-label="Đăng ký tham gia giải">Tham Gia</a>
+          <button class="nav__mobile-toggle" aria-label="Mở menu" aria-expanded="false">
+            <i data-lucide="menu" width="22" height="22" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- ═══ HERO ══════════════════════════════════════════════════════════════ -->
+<main id="main-content">
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="hero__grid" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="hero__content">
+      <!-- Left: Headline -->
+      <div class="hero__left">
+        <div class="hero__eyebrow" aria-hidden="true">
+          <div class="hero__eyebrow-line"></div>
+          <span class="hero__eyebrow-text">Mùa Giải 2026 · Điều Lệ v1.3</span>
+        </div>
+
+        <h1 class="hero__title" id="hero-title">
+          GIẢI BÓNG BÀN
+          <span class="hero__title--accent">HANOI</span>
+          <span class="hero__title--red">SUPER LEAGUE</span>
+        </h1>
+
+        <p class="hero__desc">
+          Hệ thống quản lý giải đấu bóng bàn chuyên nghiệp — theo dõi kết quả, xếp hạng cầu thủ và lịch thi đấu real-time theo Điều Lệ Thi Đấu chính thức.
+        </p>
+
+        <div class="hero__actions">
+          <a href="#schedule" class="btn btn--primary">
+            <i data-lucide="calendar" width="16" height="16" aria-hidden="true"></i>
+            Xem Lịch Đấu
+          </a>
+          <a href="#standings" class="btn btn--outline">
+            <i data-lucide="trophy" width="16" height="16" aria-hidden="true"></i>
+            Bảng Xếp Hạng
+          </a>
+        </div>
+
+        <div class="hero__stats" role="list" aria-label="Thống kê giải đấu">
+          <div role="listitem">
+            <div class="hero__stat-value">24</div>
+            <div class="hero__stat-label">Đội Tham Gia</div>
+          </div>
+          <div role="listitem">
+            <div class="hero__stat-value">186</div>
+            <div class="hero__stat-label">Cầu Thủ</div>
+          </div>
+          <div role="listitem">
+            <div class="hero__stat-value">48</div>
+            <div class="hero__stat-label">Trận Đã Đấu</div>
+          </div>
+          <div role="listitem">
+            <div class="hero__stat-value">3</div>
+            <div class="hero__stat-label">Vòng Còn Lại</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Live Match Card -->
+      <div class="hero__right">
+        <div class="hero__match-card" role="article" aria-label="Trận đấu đang diễn ra">
+          <div class="match-card__header">
+            <span class="match-card__title">Trận Đấu Vòng 11</span>
+            <span class="badge badge--live" role="status" aria-live="polite">
+              <i data-lucide="circle" width="8" height="8" aria-hidden="true" style="fill:currentColor"></i>
+              ĐANG DIỄN RA
+            </span>
+          </div>
+
+          <div class="match-card__body">
+            <div class="match-card__teams">
+              <div class="match-card__team">
+                <div class="match-card__team-avatar" aria-hidden="true">HA</div>
+                <div class="match-card__team-name">Hoàng Anh</div>
+                <div class="match-card__team-sub">Đội 1</div>
+              </div>
+              <div style="text-align:center">
+                <div class="match-card__score" aria-label="Tỷ số hiện tại">
+                  <div class="match-card__score-num">6</div>
+                  <div class="match-card__score-sep">:</div>
+                  <div class="match-card__score-num">4</div>
+                </div>
+                <div class="match-card__vs">
+                  <span class="badge badge--new">5/9 trận</span>
+                </div>
+              </div>
+              <div class="match-card__team">
+                <div class="match-card__team-avatar" aria-hidden="true">TL</div>
+                <div class="match-card__team-name">Thanh Long</div>
+                <div class="match-card__team-sub">Đội 2</div>
+              </div>
+            </div>
+
+            <div class="match-card__sub-matches" role="list" aria-label="Chi tiết các cặp đấu">
+              <div class="sub-match sub-match--win" role="listitem">
+                <span class="match-card__label">Đơn A</span>
+                <div class="sub-match__result">
+                  <span class="sub-match__score">11-7, 11-9</span>
+                  <span class="badge badge--win" style="font-size:10px;padding:2px 6px">Thắng</span>
+                </div>
+              </div>
+              <div class="sub-match sub-match--win" role="listitem">
+                <span class="match-card__label">Đơn B</span>
+                <div class="sub-match__result">
+                  <span class="sub-match__score">11-4, 11-6</span>
+                  <span class="badge badge--win" style="font-size:10px;padding:2px 6px">Thắng</span>
+                </div>
+              </div>
+              <div class="sub-match sub-match--loss" role="listitem">
+                <span class="match-card__label">Đơn C</span>
+                <div class="sub-match__result">
+                  <span class="sub-match__score">8-11, 7-11</span>
+                  <span class="badge badge--loss" style="font-size:10px;padding:2px 6px">Thua</span>
+                </div>
+              </div>
+              <div class="sub-match" role="listitem" style="border:1px dashed rgba(249,115,22,.2);background:rgba(249,115,22,.04)">
+                <span class="match-card__label" style="color:var(--orange)">Đôi X1</span>
+                <div class="sub-match__result">
+                  <span style="color:var(--text-dim);font-size:12px;font-style:italic">Đang thi đấu…</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="match-card__footer">
+            <div class="match-card__footer-meta">
+              <i data-lucide="map-pin" width="12" height="12" aria-hidden="true" style="color:var(--orange)"></i>
+              Nhà Thi Đấu Đống Đa
+            </div>
+            <div class="match-card__footer-meta">
+              <i data-lucide="clock" width="12" height="12" aria-hidden="true" style="color:var(--orange)"></i>
+              Bắt đầu 14:00
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ MARQUEE ════════════════════════════════════════════════════════════ -->
+<div class="marquee-strip" role="marquee" aria-label="Tin tức mới nhất" aria-live="off">
+  <div class="marquee-track">
+    <!-- Track duplicated for seamless loop -->
+    <span class="marquee-item"><span class="marquee-item__dot"></span>Vòng 11 — Hoàng Anh 6:4 Thanh Long (đang đấu)</span>
+    <span class="marquee-item"><span class="marquee-item__dot"></span>Nguyễn Văn Minh dẫn đầu bảng xếp hạng cá nhân: 1,842 điểm</span>
+    <span class="marquee-item"><span class="marquee-item__dot"></span>Đăng ký Vòng 12 kết thúc vào 20/03/2026</span>
+    <span class="marquee-item"><span class="marquee-item__dot"></span>Kết quả Vòng 10: Sao Đỏ 7:2 Bạch Long</span>
+    <span class="marquee-item"><span class="marquee-item__dot"></span>Cập nhật Điều Lệ v1.3 — Luật đánh đôi mới có hiệu lực từ Vòng 12</span>
+    <!-- Duplicate for seamless loop -->
+    <span class="marquee-item"><span class="marquee-item__dot"></span>Vòng 11 — Hoàng Anh 6:4 Thanh Long (đang đấu)</span>
+    <span class="marquee-item"><span class="marquee-item__dot"></span>Nguyễn Văn Minh dẫn đầu bảng xếp hạng cá nhân: 1,842 điểm</span>
+    <span class="marquee-item"><span class="marquee-item__dot"></span>Đăng ký Vòng 12 kết thúc vào 20/03/2026</span>
+    <span class="marquee-item"><span class="marquee-item__dot"></span>Kết quả Vòng 10: Sao Đỏ 7:2 Bạch Long</span>
+    <span class="marquee-item"><span class="marquee-item__dot"></span>Cập nhật Điều Lệ v1.3 — Luật đánh đôi mới có hiệu lực từ Vòng 12</span>
+  </div>
+</div>
+
+<!-- ═══ STATS BANNER ═══════════════════════════════════════════════════════ -->
+<section class="stats-section" aria-labelledby="stats-title">
+  <h2 id="stats-title" class="sr-only">Thống kê tổng quan giải đấu</h2>
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-block fade-up">
+        <div class="stat-block__icon" aria-hidden="true">
+          <i data-lucide="shield" width="24" height="24"></i>
+        </div>
+        <div class="stat-block__value">24</div>
+        <div class="stat-block__label">Đội Thi Đấu</div>
+      </div>
+      <div class="stat-block fade-up" style="transition-delay:60ms">
+        <div class="stat-block__icon" aria-hidden="true">
+          <i data-lucide="users" width="24" height="24"></i>
+        </div>
+        <div class="stat-block__value">186</div>
+        <div class="stat-block__label">Cầu Thủ Đăng Ký</div>
+      </div>
+      <div class="stat-block fade-up" style="transition-delay:120ms">
+        <div class="stat-block__icon" aria-hidden="true">
+          <i data-lucide="swords" width="24" height="24"></i>
+        </div>
+        <div class="stat-block__value">1,<span>674</span></div>
+        <div class="stat-block__label">Ván Đấu Hoàn Thành</div>
+      </div>
+      <div class="stat-block fade-up" style="transition-delay:180ms">
+        <div class="stat-block__icon" aria-hidden="true">
+          <i data-lucide="star" width="24" height="24"></i>
+        </div>
+        <div class="stat-block__value">12</div>
+        <div class="stat-block__label">Cấp Bậc Xếp Hạng</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ STANDINGS ══════════════════════════════════════════════════════════ -->
+<section class="section" id="standings" aria-labelledby="standings-title">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-header__eyebrow">
+        <div class="section-header__line" aria-hidden="true"></div>
+        <span class="section-header__label">Vòng 11 / 14</span>
+      </div>
+      <h2 class="section-header__title" id="standings-title">Bảng Xếp Hạng Đội</h2>
+      <p class="section-header__desc">Cập nhật sau mỗi trận đấu được xác nhận. Hiển thị phong độ 5 trận gần nhất.</p>
+    </div>
+
+    <div class="standings-grid">
+      <!-- Main Table -->
+      <div class="card fade-up">
+        <div class="card__header">
+          <div class="card__header-left">
+            <i data-lucide="bar-chart-2" width="18" height="18" aria-hidden="true" style="color:var(--orange)"></i>
+            <span class="card__title">Bảng Tổng Hợp</span>
+          </div>
+          <span class="badge badge--season">Mùa 2026</span>
+        </div>
+
+        <div style="overflow-x:auto" tabindex="0" role="region" aria-label="Bảng xếp hạng đội — có thể cuộn ngang">
+          <table class="standings-table" aria-label="Bảng xếp hạng đội bóng bàn">
+            <thead>
+              <tr>
+                <th scope="col" style="width:44px">#</th>
+                <th scope="col">Đội</th>
+                <th scope="col" class="num-cell" title="Số trận đấu">T</th>
+                <th scope="col" class="num-cell" title="Số trận thắng">W</th>
+                <th scope="col" class="num-cell" title="Số trận thua">L</th>
+                <th scope="col" class="num-cell" title="Tỷ số tổng">Tỷ Số</th>
+                <th scope="col" class="num-cell" title="Phong độ 5 trận gần nhất">Phong Độ</th>
+                <th scope="col" class="num-cell" title="Điểm">Điểm</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Row template (×8 teams) -->
+              <tr class="top-3">
+                <td><div class="team-rank team-rank--1" aria-label="Hạng 1">1</div></td>
+                <td><div class="team-info">
+                  <div class="team-avatar-sm" aria-hidden="true">SA</div>
+                  <div><div class="team-name">Sao Đỏ Hà Nội</div><div class="team-name-sub">Câu lạc bộ SD</div></div>
+                </div></td>
+                <td class="num-cell">11</td><td class="num-cell">9</td><td class="num-cell">2</td>
+                <td class="num-cell">67–22</td>
+                <td><div class="form-dots" aria-label="WWWLW - Thắng thắng thắng thua thắng">
+                  <div class="form-dot form-dot--w" title="Thắng"></div>
+                  <div class="form-dot form-dot--w" title="Thắng"></div>
+                  <div class="form-dot form-dot--w" title="Thắng"></div>
+                  <div class="form-dot form-dot--l" title="Thua"></div>
+                  <div class="form-dot form-dot--w" title="Thắng"></div>
+                </div></td>
+                <td class="num-cell"><span class="pts">27</span></td>
+              </tr>
+              <tr class="top-3">
+                <td><div class="team-rank team-rank--2" aria-label="Hạng 2">2</div></td>
+                <td><div class="team-info">
+                  <div class="team-avatar-sm" aria-hidden="true" style="background:linear-gradient(135deg,#1565C0,#0D47A1)">HL</div>
+                  <div><div class="team-name">Hoàng Long FC</div><div class="team-name-sub">CLB Hoàng Long</div></div>
+                </div></td>
+                <td class="num-cell">11</td><td class="num-cell">8</td><td class="num-cell">3</td>
+                <td class="num-cell">62–29</td>
+                <td><div class="form-dots" aria-label="WWLWW">
+                  <div class="form-dot form-dot--w"></div><div class="form-dot form-dot--w"></div>
+                  <div class="form-dot form-dot--l"></div><div class="form-dot form-dot--w"></div>
+                  <div class="form-dot form-dot--w"></div>
+                </div></td>
+                <td class="num-cell"><span class="pts">24</span></td>
+              </tr>
+              <tr class="top-3">
+                <td><div class="team-rank team-rank--3" aria-label="Hạng 3">3</div></td>
+                <td><div class="team-info">
+                  <div class="team-avatar-sm" aria-hidden="true" style="background:linear-gradient(135deg,#6A1B9A,#4A148C)">HA</div>
+                  <div><div class="team-name">Hoàng Anh Club</div><div class="team-name-sub">CLB Hoàng Anh</div></div>
+                </div></td>
+                <td class="num-cell">11</td><td class="num-cell">8</td><td class="num-cell">3</td>
+                <td class="num-cell">58–33</td>
+                <td><div class="form-dots" aria-label="WLWWW (đang đấu)">
+                  <div class="form-dot form-dot--w"></div><div class="form-dot form-dot--l"></div>
+                  <div class="form-dot form-dot--w"></div><div class="form-dot form-dot--w"></div>
+                  <div class="form-dot" style="background:var(--orange);opacity:.7" title="Đang đấu"></div>
+                </div></td>
+                <td class="num-cell"><span class="pts">24</span></td>
+              </tr>
+              <tr>
+                <td><div class="team-rank" aria-label="Hạng 4">4</div></td>
+                <td><div class="team-info">
+                  <div class="team-avatar-sm" aria-hidden="true" style="background:linear-gradient(135deg,#C62828,#B71C1C)">TL</div>
+                  <div><div class="team-name">Thanh Long</div><div class="team-name-sub">CLB Thanh Long</div></div>
+                </div></td>
+                <td class="num-cell">11</td><td class="num-cell">6</td><td class="num-cell">5</td>
+                <td class="num-cell">51–40</td>
+                <td><div class="form-dots">
+                  <div class="form-dot form-dot--l"></div><div class="form-dot form-dot--w"></div>
+                  <div class="form-dot form-dot--w"></div><div class="form-dot form-dot--l"></div>
+                  <div class="form-dot" style="background:var(--orange);opacity:.7"></div>
+                </div></td>
+                <td class="num-cell"><span class="pts" style="color:var(--text-muted)">18</span></td>
+              </tr>
+              <tr>
+                <td><div class="team-rank" aria-label="Hạng 5">5</div></td>
+                <td><div class="team-info">
+                  <div class="team-avatar-sm" aria-hidden="true" style="background:linear-gradient(135deg,#00695C,#004D40)">BL</div>
+                  <div><div class="team-name">Bạch Long</div><div class="team-name-sub">CLB Bạch Long</div></div>
+                </div></td>
+                <td class="num-cell">11</td><td class="num-cell">5</td><td class="num-cell">6</td>
+                <td class="num-cell">44–47</td>
+                <td><div class="form-dots">
+                  <div class="form-dot form-dot--w"></div><div class="form-dot form-dot--l"></div>
+                  <div class="form-dot form-dot--l"></div><div class="form-dot form-dot--w"></div>
+                  <div class="form-dot form-dot--l"></div>
+                </div></td>
+                <td class="num-cell"><span class="pts" style="color:var(--text-muted)">15</span></td>
+              </tr>
+              <tr>
+                <td><div class="team-rank" aria-label="Hạng 6">6</div></td>
+                <td><div class="team-info">
+                  <div class="team-avatar-sm" aria-hidden="true" style="background:linear-gradient(135deg,#E65100,#BF360C)">ĐN</div>
+                  <div><div class="team-name">Đông Nam</div><div class="team-name-sub">CLB Đông Nam</div></div>
+                </div></td>
+                <td class="num-cell">11</td><td class="num-cell">4</td><td class="num-cell">7</td>
+                <td class="num-cell">38–53</td>
+                <td><div class="form-dots">
+                  <div class="form-dot form-dot--l"></div><div class="form-dot form-dot--l"></div>
+                  <div class="form-dot form-dot--w"></div><div class="form-dot form-dot--l"></div>
+                  <div class="form-dot form-dot--w"></div>
+                </div></td>
+                <td class="num-cell"><span class="pts" style="color:var(--text-muted)">12</span></td>
+              </tr>
+              <tr>
+                <td><div class="team-rank" aria-label="Hạng 7">7</div></td>
+                <td><div class="team-info">
+                  <div class="team-avatar-sm" aria-hidden="true" style="background:linear-gradient(135deg,#37474F,#263238)">HB</div>
+                  <div><div class="team-name">Hưng Bình</div><div class="team-name-sub">CLB Hưng Bình</div></div>
+                </div></td>
+                <td class="num-cell">11</td><td class="num-cell">3</td><td class="num-cell">8</td>
+                <td class="num-cell">30–60</td>
+                <td><div class="form-dots">
+                  <div class="form-dot form-dot--l"></div><div class="form-dot form-dot--l"></div>
+                  <div class="form-dot form-dot--l"></div><div class="form-dot form-dot--w"></div>
+                  <div class="form-dot form-dot--l"></div>
+                </div></td>
+                <td class="num-cell"><span class="pts" style="color:var(--text-muted)">9</span></td>
+              </tr>
+              <tr>
+                <td><div class="team-rank" aria-label="Hạng 8" style="color:var(--red-light);border-color:rgba(239,83,80,.3)">8</div></td>
+                <td><div class="team-info">
+                  <div class="team-avatar-sm" aria-hidden="true" style="background:linear-gradient(135deg,#4E342E,#3E2723)">PT</div>
+                  <div><div class="team-name">Phú Thọ</div><div class="team-name-sub">CLB Phú Thọ</div></div>
+                </div></td>
+                <td class="num-cell">11</td><td class="num-cell">2</td><td class="num-cell">9</td>
+                <td class="num-cell">25–68</td>
+                <td><div class="form-dots">
+                  <div class="form-dot form-dot--l"></div><div class="form-dot form-dot--l"></div>
+                  <div class="form-dot form-dot--l"></div><div class="form-dot form-dot--l"></div>
+                  <div class="form-dot form-dot--w"></div>
+                </div></td>
+                <td class="num-cell"><span class="pts" style="color:var(--red-light)">6</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Upcoming Fixtures -->
+      <div class="card fade-up" style="transition-delay:80ms">
+        <div class="card__header">
+          <div class="card__header-left">
+            <i data-lucide="calendar-days" width="18" height="18" aria-hidden="true" style="color:var(--orange)"></i>
+            <div>
+              <div class="card__title">Lịch Thi Đấu Gần Nhất</div>
+              <div class="card__subtitle">Vòng 11–12</div>
+            </div>
+          </div>
+          <a href="#schedule" class="btn btn--ghost" style="padding:6px 12px;font-size:12px">Xem Tất Cả</a>
+        </div>
+        <div class="fixture-list">
+          <div class="fixture-item">
+            <div class="fixture-item__date">Hôm Nay · 10 Tháng 3, 14:00</div>
+            <div class="fixture-item__match">
+              <span class="fixture-item__team">Hoàng Anh</span>
+              <span class="fixture-item__score" aria-label="Đang diễn ra 6-4" style="color:var(--orange)">6 – 4</span>
+              <span class="fixture-item__team">Thanh Long</span>
+            </div>
+          </div>
+          <div class="fixture-item">
+            <div class="fixture-item__date">10 Tháng 3, 16:30</div>
+            <div class="fixture-item__match">
+              <span class="fixture-item__team">Bạch Long</span>
+              <span class="fixture-item__score fixture-item__score--upcoming" aria-label="Chưa bắt đầu">vs</span>
+              <span class="fixture-item__team">Hưng Bình</span>
+            </div>
+          </div>
+          <div class="fixture-item">
+            <div class="fixture-item__date">12 Tháng 3, 09:00</div>
+            <div class="fixture-item__match">
+              <span class="fixture-item__team">Sao Đỏ</span>
+              <span class="fixture-item__score fixture-item__score--upcoming" aria-label="Chưa bắt đầu">vs</span>
+              <span class="fixture-item__team">Đông Nam</span>
+            </div>
+          </div>
+          <div class="fixture-item">
+            <div class="fixture-item__date">13 Tháng 3, 14:00</div>
+            <div class="fixture-item__match">
+              <span class="fixture-item__team">Hoàng Long</span>
+              <span class="fixture-item__score fixture-item__score--upcoming" aria-label="Chưa bắt đầu">vs</span>
+              <span class="fixture-item__team">Phú Thọ</span>
+            </div>
+          </div>
+          <div class="fixture-item">
+            <div class="fixture-item__date">15 Tháng 3, 10:00</div>
+            <div class="fixture-item__match">
+              <span class="fixture-item__team">Thanh Long</span>
+              <span class="fixture-item__score fixture-item__score--upcoming" aria-label="Chưa bắt đầu">vs</span>
+              <span class="fixture-item__team">Sao Đỏ</span>
+            </div>
+          </div>
+        </div>
+        <div style="padding:16px 20px; border-top:1px solid var(--border)">
+          <a href="#schedule" class="btn btn--outline" style="width:100%;justify-content:center">
+            <i data-lucide="calendar" width="14" height="14" aria-hidden="true"></i>
+            Xem Toàn Bộ Lịch Vòng 12
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ PLAYER RANKINGS ════════════════════════════════════════════════════ -->
+<section class="section" id="players" aria-labelledby="players-title" style="background:rgba(255,255,255,.015);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;gap:16px;flex-wrap:wrap">
+      <div class="section-header fade-up" style="margin-bottom:0">
+        <div class="section-header__eyebrow">
+          <div class="section-header__line" aria-hidden="true"></div>
+          <span class="section-header__label">Cá Nhân</span>
+        </div>
+        <h2 class="section-header__title" id="players-title">Xếp Hạng Cầu Thủ</h2>
+        <p class="section-header__desc">Điểm xếp hạng theo hệ thống 12 cấp bậc (C1–H2). Cập nhật sau mỗi vòng đấu.</p>
+      </div>
+      <a href="#" class="btn btn--ghost fade-up" style="flex-shrink:0">Xem Tất Cả 186 Cầu Thủ</a>
+    </div>
+
+    <div class="players-grid">
+      <!-- Player 1 -->
+      <article class="player-card fade-up" aria-label="Nguyễn Văn Minh - Hạng 1">
+        <div class="player-card__header">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="player-card__avatar" aria-hidden="true">
+              M
+              <div class="player-card__rank-badge rank-badge--1" aria-label="Hạng 1">1</div>
+            </div>
+            <div>
+              <div class="player-card__name">Nguyễn Văn Minh</div>
+              <div class="player-card__club">Sao Đỏ Hà Nội</div>
+            </div>
+          </div>
+          <span class="badge badge--season" style="font-size:10px">H1</span>
+        </div>
+        <div class="player-card__stats">
+          <div class="player-stat">
+            <span class="player-stat__val player-stat__val--orange">1,842</span>
+            <span class="player-stat__label">Điểm</span>
+          </div>
+          <div class="player-stat">
+            <span class="player-stat__val player-stat__val--green">28</span>
+            <span class="player-stat__label">Thắng</span>
+          </div>
+          <div class="player-stat">
+            <span class="player-stat__val" style="color:var(--text-muted)">4</span>
+            <span class="player-stat__label">Thua</span>
+          </div>
+        </div>
+        <div class="player-card__rank-info">
+          <span class="rank-label">Cấp Bậc: H1</span>
+          <span class="rank-value" style="color:var(--gold)">Hạng Nhất</span>
+          <span class="rank-change rank-change--up" aria-label="Tăng 2 bậc">
+            <i data-lucide="trending-up" width="12" height="12" aria-hidden="true"></i>+12
+          </span>
+        </div>
+      </article>
+
+      <!-- Player 2 -->
+      <article class="player-card fade-up" style="transition-delay:60ms" aria-label="Trần Đức Anh - Hạng 2">
+        <div class="player-card__header">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="player-card__avatar" aria-hidden="true" style="background:linear-gradient(135deg,#1565C0,var(--navy-mid))">
+              A
+              <div class="player-card__rank-badge rank-badge--2" aria-label="Hạng 2">2</div>
+            </div>
+            <div>
+              <div class="player-card__name">Trần Đức Anh</div>
+              <div class="player-card__club">Hoàng Long FC</div>
+            </div>
+          </div>
+          <span class="badge badge--season" style="font-size:10px">H1</span>
+        </div>
+        <div class="player-card__stats">
+          <div class="player-stat">
+            <span class="player-stat__val player-stat__val--orange">1,795</span>
+            <span class="player-stat__label">Điểm</span>
+          </div>
+          <div class="player-stat">
+            <span class="player-stat__val player-stat__val--green">25</span>
+            <span class="player-stat__label">Thắng</span>
+          </div>
+          <div class="player-stat">
+            <span class="player-stat__val" style="color:var(--text-muted)">6</span>
+            <span class="player-stat__label">Thua</span>
+          </div>
+        </div>
+        <div class="player-card__rank-info">
+          <span class="rank-label">Cấp Bậc: H1</span>
+          <span class="rank-value" style="color:var(--silver)">Hạng Nhất</span>
+          <span class="rank-change rank-change--up" aria-label="Tăng 5 điểm">
+            <i data-lucide="trending-up" width="12" height="12" aria-hidden="true"></i>+5
+          </span>
+        </div>
+      </article>
+
+      <!-- Player 3 -->
+      <article class="player-card fade-up" style="transition-delay:120ms" aria-label="Lê Hoàng Nam - Hạng 3">
+        <div class="player-card__header">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="player-card__avatar" aria-hidden="true" style="background:linear-gradient(135deg,#E65100,#BF360C)">
+              N
+              <div class="player-card__rank-badge rank-badge--3" aria-label="Hạng 3">3</div>
+            </div>
+            <div>
+              <div class="player-card__name">Lê Hoàng Nam</div>
+              <div class="player-card__club">Hoàng Anh Club</div>
+            </div>
+          </div>
+          <span class="badge badge--season" style="font-size:10px">C1</span>
+        </div>
+        <div class="player-card__stats">
+          <div class="player-stat">
+            <span class="player-stat__val player-stat__val--orange">1,710</span>
+            <span class="player-stat__label">Điểm</span>
+          </div>
+          <div class="player-stat">
+            <span class="player-stat__val player-stat__val--green">22</span>
+            <span class="player-stat__label">Thắng</span>
+          </div>
+          <div class="player-stat">
+            <span class="player-stat__val" style="color:var(--text-muted)">9</span>
+            <span class="player-stat__label">Thua</span>
+          </div>
+        </div>
+        <div class="player-card__rank-info">
+          <span class="rank-label">Cấp Bậc: C1</span>
+          <span class="rank-value" style="color:var(--bronze)">Cấp 1</span>
+          <span class="rank-change rank-change--down" aria-label="Giảm 3 điểm">
+            <i data-lucide="trending-down" width="12" height="12" aria-hidden="true"></i>-3
+          </span>
+        </div>
+      </article>
+
+      <!-- Player 4 -->
+      <article class="player-card fade-up" style="transition-delay:180ms" aria-label="Phạm Quang Huy - Hạng 4">
+        <div class="player-card__header">
+          <div style="display:flex;align-items:center;gap:12px">
+            <div class="player-card__avatar" aria-hidden="true" style="background:linear-gradient(135deg,#6A1B9A,#4A148C)">
+              H
+              <div class="player-card__rank-badge rank-badge--n" aria-label="Hạng 4">4</div>
+            </div>
+            <div>
+              <div class="player-card__name">Phạm Quang Huy</div>
+              <div class="player-card__club">Sao Đỏ Hà Nội</div>
+            </div>
+          </div>
+          <span class="badge badge--season" style="font-size:10px">C1</span>
+        </div>
+        <div class="player-card__stats">
+          <div class="player-stat">
+            <span class="player-stat__val player-stat__val--orange">1,654</span>
+            <span class="player-stat__label">Điểm</span>
+          </div>
+          <div class="player-stat">
+            <span class="player-stat__val player-stat__val--green">19</span>
+            <span class="player-stat__label">Thắng</span>
+          </div>
+          <div class="player-stat">
+            <span class="player-stat__val" style="color:var(--text-muted)">11</span>
+            <span class="player-stat__label">Thua</span>
+          </div>
+        </div>
+        <div class="player-card__rank-info">
+          <span class="rank-label">Cấp Bậc: C1</span>
+          <span class="rank-value" style="color:#6EA8FF">Cấp 1</span>
+          <span class="rank-change rank-change--up" aria-label="Tăng 8 điểm">
+            <i data-lucide="trending-up" width="12" height="12" aria-hidden="true"></i>+8
+          </span>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ SCHEDULE ═══════════════════════════════════════════════════════════ -->
+<section class="section" id="schedule" aria-labelledby="schedule-title">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-header__eyebrow">
+        <div class="section-header__line" aria-hidden="true"></div>
+        <span class="section-header__label">Lịch Thi Đấu</span>
+      </div>
+      <h2 class="section-header__title" id="schedule-title">Vòng 11 & 12</h2>
+      <p class="section-header__desc">9 cặp đấu mỗi trận: 7 đơn + 2 đôi. Đội thắng 5 trận trước đoạt chiến thắng.</p>
+    </div>
+
+    <div class="schedule-filters fade-up" role="group" aria-label="Lọc lịch thi đấu">
+      <button class="filter-btn active" aria-pressed="true">Tất Cả</button>
+      <button class="filter-btn" aria-pressed="false">Đang Diễn Ra</button>
+      <button class="filter-btn" aria-pressed="false">Sắp Tới</button>
+      <button class="filter-btn" aria-pressed="false">Đã Kết Thúc</button>
+      <button class="filter-btn" aria-pressed="false">Vòng 12</button>
+    </div>
+
+    <div class="schedule-list fade-up">
+      <!-- Live match -->
+      <div class="schedule-item schedule-item--live">
+        <div class="schedule-item__date">
+          <div class="schedule-item__date-day">10</div>
+          <div class="schedule-item__date-month">Tháng 3</div>
+          <div class="schedule-item__date-time">14:00</div>
+        </div>
+        <div class="schedule-item__match">
+          <div class="schedule-item__teams" aria-label="Hoàng Anh vs Thanh Long">
+            <span class="schedule-item__team-name">Hoàng Anh Club</span>
+            <span class="schedule-item__sep">VS</span>
+            <span class="schedule-item__team-name">Thanh Long</span>
+          </div>
+          <div class="schedule-item__meta">
+            <span class="schedule-item__meta-item">
+              <i data-lucide="map-pin" width="12" height="12" aria-hidden="true"></i>
+              Đống Đa Sports Hall
+            </span>
+            <span class="schedule-item__meta-item">
+              <i data-lucide="layers" width="12" height="12" aria-hidden="true"></i>
+              Vòng 11
+            </span>
+          </div>
+        </div>
+        <div class="schedule-item__actions">
+          <span class="badge badge--live">
+            <i data-lucide="circle" width="8" height="8" aria-hidden="true" style="fill:currentColor"></i>
+            Trực Tiếp
+          </span>
+          <a href="#" class="btn btn--red" style="padding:7px 14px;font-size:12px">Xem Ngay</a>
+        </div>
+      </div>
+
+      <!-- Upcoming 1 -->
+      <div class="schedule-item schedule-item--upcoming">
+        <div class="schedule-item__date">
+          <div class="schedule-item__date-day">10</div>
+          <div class="schedule-item__date-month">Tháng 3</div>
+          <div class="schedule-item__date-time">16:30</div>
+        </div>
+        <div class="schedule-item__match">
+          <div class="schedule-item__teams">
+            <span class="schedule-item__team-name">Bạch Long</span>
+            <span class="schedule-item__sep">VS</span>
+            <span class="schedule-item__team-name">Hưng Bình</span>
+          </div>
+          <div class="schedule-item__meta">
+            <span class="schedule-item__meta-item">
+              <i data-lucide="map-pin" width="12" height="12" aria-hidden="true"></i>
+              Hai Bà Trưng Arena
+            </span>
+            <span class="schedule-item__meta-item">
+              <i data-lucide="layers" width="12" height="12" aria-hidden="true"></i>
+              Vòng 11
+            </span>
+          </div>
+        </div>
+        <div class="schedule-item__actions">
+          <span class="badge badge--new">Sắp Diễn Ra</span>
+          <a href="#" class="btn btn--outline" style="padding:7px 14px;font-size:12px">Chi Tiết</a>
+        </div>
+      </div>
+
+      <!-- Upcoming 2 -->
+      <div class="schedule-item schedule-item--upcoming">
+        <div class="schedule-item__date">
+          <div class="schedule-item__date-day">12</div>
+          <div class="schedule-item__date-month">Tháng 3</div>
+          <div class="schedule-item__date-time">09:00</div>
+        </div>
+        <div class="schedule-item__match">
+          <div class="schedule-item__teams">
+            <span class="schedule-item__team-name">Sao Đỏ Hà Nội</span>
+            <span class="schedule-item__sep">VS</span>
+            <span class="schedule-item__team-name">Đông Nam</span>
+          </div>
+          <div class="schedule-item__meta">
+            <span class="schedule-item__meta-item">
+              <i data-lucide="map-pin" width="12" height="12" aria-hidden="true"></i>
+              Đống Đa Sports Hall
+            </span>
+            <span class="schedule-item__meta-item">
+              <i data-lucide="layers" width="12" height="12" aria-hidden="true"></i>
+              Vòng 12
+            </span>
+          </div>
+        </div>
+        <div class="schedule-item__actions">
+          <span class="badge badge--new">Sắp Diễn Ra</span>
+          <a href="#" class="btn btn--outline" style="padding:7px 14px;font-size:12px">Chi Tiết</a>
+        </div>
+      </div>
+
+      <!-- Completed -->
+      <div class="schedule-item schedule-item--completed">
+        <div class="schedule-item__date">
+          <div class="schedule-item__date-day">8</div>
+          <div class="schedule-item__date-month">Tháng 3</div>
+          <div class="schedule-item__date-time">14:00</div>
+        </div>
+        <div class="schedule-item__match">
+          <div class="schedule-item__teams">
+            <span class="schedule-item__team-name">Sao Đỏ Hà Nội</span>
+            <span class="schedule-item__sep" style="color:var(--green);background:rgba(34,197,94,.08)">7 – 2</span>
+            <span class="schedule-item__team-name">Bạch Long</span>
+          </div>
+          <div class="schedule-item__meta">
+            <span class="schedule-item__meta-item">
+              <i data-lucide="check-circle" width="12" height="12" aria-hidden="true" style="color:var(--green)"></i>
+              Đã kết thúc
+            </span>
+            <span class="schedule-item__meta-item">
+              <i data-lucide="layers" width="12" height="12" aria-hidden="true"></i>
+              Vòng 10
+            </span>
+          </div>
+        </div>
+        <div class="schedule-item__actions">
+          <span class="badge badge--win">Kết Thúc</span>
+          <a href="#" class="btn btn--ghost" style="padding:7px 14px;font-size:12px">Kết Quả</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TOP SCORERS ════════════════════════════════════════════════════════ -->
+<section class="section" aria-labelledby="scorers-title" style="border-top:1px solid var(--border)">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-header__eyebrow">
+        <div class="section-header__line" aria-hidden="true"></div>
+        <span class="section-header__label">Hiệu Suất</span>
+      </div>
+      <h2 class="section-header__title" id="scorers-title">Top Cầu Thủ Xuất Sắc</h2>
+    </div>
+
+    <div class="scorers-grid">
+      <!-- Most Wins -->
+      <div class="card fade-up">
+        <div class="card__header">
+          <div class="card__header-left">
+            <i data-lucide="trophy" width="18" height="18" aria-hidden="true" style="color:var(--gold)"></i>
+            <div>
+              <div class="card__title">Nhiều Trận Thắng Nhất</div>
+              <div class="card__subtitle">Tổng ván đơn thắng</div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:8px 20px">
+          <div class="scorer-row">
+            <div class="scorer-rank">1</div>
+            <div class="scorer-avatar" aria-hidden="true" style="background:linear-gradient(135deg,var(--red),var(--navy-mid))">M</div>
+            <div class="scorer-info">
+              <div class="scorer-name">Nguyễn Văn Minh</div>
+              <div class="scorer-team">Sao Đỏ</div>
+            </div>
+            <div class="scorer-bar-wrap"><div class="scorer-bar" style="width:100%"></div></div>
+            <div class="scorer-pts" aria-label="28 ván thắng">28</div>
+          </div>
+          <div class="scorer-row">
+            <div class="scorer-rank">2</div>
+            <div class="scorer-avatar" aria-hidden="true" style="background:linear-gradient(135deg,#1565C0,var(--navy-mid))">A</div>
+            <div class="scorer-info">
+              <div class="scorer-name">Trần Đức Anh</div>
+              <div class="scorer-team">Hoàng Long</div>
+            </div>
+            <div class="scorer-bar-wrap"><div class="scorer-bar" style="width:89%"></div></div>
+            <div class="scorer-pts" aria-label="25 ván thắng">25</div>
+          </div>
+          <div class="scorer-row">
+            <div class="scorer-rank">3</div>
+            <div class="scorer-avatar" aria-hidden="true" style="background:linear-gradient(135deg,#E65100,#BF360C)">N</div>
+            <div class="scorer-info">
+              <div class="scorer-name">Lê Hoàng Nam</div>
+              <div class="scorer-team">Hoàng Anh</div>
+            </div>
+            <div class="scorer-bar-wrap"><div class="scorer-bar" style="width:78%"></div></div>
+            <div class="scorer-pts" aria-label="22 ván thắng">22</div>
+          </div>
+          <div class="scorer-row">
+            <div class="scorer-rank">4</div>
+            <div class="scorer-avatar" aria-hidden="true" style="background:linear-gradient(135deg,#6A1B9A,#4A148C)">H</div>
+            <div class="scorer-info">
+              <div class="scorer-name">Phạm Quang Huy</div>
+              <div class="scorer-team">Sao Đỏ</div>
+            </div>
+            <div class="scorer-bar-wrap"><div class="scorer-bar" style="width:68%"></div></div>
+            <div class="scorer-pts" aria-label="19 ván thắng">19</div>
+          </div>
+          <div class="scorer-row">
+            <div class="scorer-rank">5</div>
+            <div class="scorer-avatar" aria-hidden="true" style="background:linear-gradient(135deg,#00695C,#004D40)">T</div>
+            <div class="scorer-info">
+              <div class="scorer-name">Nguyễn Thành Trung</div>
+              <div class="scorer-team">Bạch Long</div>
+            </div>
+            <div class="scorer-bar-wrap"><div class="scorer-bar" style="width:57%"></div></div>
+            <div class="scorer-pts" aria-label="16 ván thắng">16</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Highest Rating -->
+      <div class="card fade-up" style="transition-delay:80ms">
+        <div class="card__header">
+          <div class="card__header-left">
+            <i data-lucide="zap" width="18" height="18" aria-hidden="true" style="color:var(--orange)"></i>
+            <div>
+              <div class="card__title">Điểm Xếp Hạng Cao Nhất</div>
+              <div class="card__subtitle">Hệ thống 12 cấp bậc (C1–H2)</div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:8px 20px">
+          <div class="scorer-row">
+            <div class="scorer-rank" style="color:var(--gold)">H1</div>
+            <div class="scorer-avatar" aria-hidden="true" style="background:linear-gradient(135deg,var(--red),var(--navy-mid))">M</div>
+            <div class="scorer-info">
+              <div class="scorer-name">Nguyễn Văn Minh</div>
+              <div class="scorer-team">Sao Đỏ</div>
+            </div>
+            <div class="scorer-bar-wrap"><div class="scorer-bar" style="width:100%"></div></div>
+            <div class="scorer-pts" style="font-size:15px" aria-label="1842 điểm">1842</div>
+          </div>
+          <div class="scorer-row">
+            <div class="scorer-rank" style="color:var(--gold)">H1</div>
+            <div class="scorer-avatar" aria-hidden="true" style="background:linear-gradient(135deg,#1565C0,var(--navy-mid))">A</div>
+            <div class="scorer-info">
+              <div class="scorer-name">Trần Đức Anh</div>
+              <div class="scorer-team">Hoàng Long</div>
+            </div>
+            <div class="scorer-bar-wrap"><div class="scorer-bar" style="width:97%"></div></div>
+            <div class="scorer-pts" style="font-size:15px" aria-label="1795 điểm">1795</div>
+          </div>
+          <div class="scorer-row">
+            <div class="scorer-rank" style="color:var(--silver)">C1</div>
+            <div class="scorer-avatar" aria-hidden="true" style="background:linear-gradient(135deg,#E65100,#BF360C)">N</div>
+            <div class="scorer-info">
+              <div class="scorer-name">Lê Hoàng Nam</div>
+              <div class="scorer-team">Hoàng Anh</div>
+            </div>
+            <div class="scorer-bar-wrap"><div class="scorer-bar" style="width:93%"></div></div>
+            <div class="scorer-pts" style="font-size:15px" aria-label="1710 điểm">1710</div>
+          </div>
+          <div class="scorer-row">
+            <div class="scorer-rank" style="color:var(--silver)">C1</div>
+            <div class="scorer-avatar" aria-hidden="true" style="background:linear-gradient(135deg,#6A1B9A,#4A148C)">H</div>
+            <div class="scorer-info">
+              <div class="scorer-name">Phạm Quang Huy</div>
+              <div class="scorer-team">Sao Đỏ</div>
+            </div>
+            <div class="scorer-bar-wrap"><div class="scorer-bar" style="width:90%"></div></div>
+            <div class="scorer-pts" style="font-size:15px" aria-label="1654 điểm">1654</div>
+          </div>
+          <div class="scorer-row">
+            <div class="scorer-rank" style="color:var(--text-muted)">C2</div>
+            <div class="scorer-avatar" aria-hidden="true" style="background:linear-gradient(135deg,#00695C,#004D40)">T</div>
+            <div class="scorer-info">
+              <div class="scorer-name">Nguyễn Thành Trung</div>
+              <div class="scorer-team">Bạch Long</div>
+            </div>
+            <div class="scorer-bar-wrap"><div class="scorer-bar" style="width:82%"></div></div>
+            <div class="scorer-pts" style="font-size:15px" aria-label="1512 điểm">1512</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA BANNER ════════════════════════════════════════════════════════ -->
+<section class="section" aria-labelledby="cta-title">
+  <div class="container">
+    <div class="cta-banner fade-up">
+      <div class="cta-ball" aria-hidden="true"></div>
+      <div class="cta-banner__content">
+        <h2 class="cta-banner__title" id="cta-title">Sẵn Sàng Tham Gia Giải Đấu?</h2>
+        <p class="cta-banner__desc">
+          Đăng ký đội tham dự Hanoi Super League 2026. Nhận thẻ cầu thủ số, theo dõi xếp hạng real-time và thi đấu theo Điều Lệ v1.3 chính thức.
+        </p>
+      </div>
+      <div class="cta-banner__actions">
+        <a href="#" class="btn btn--primary">
+          <i data-lucide="user-plus" width="16" height="16" aria-hidden="true"></i>
+          Đăng Ký Ngay
+        </a>
+        <a href="#" class="btn btn--ghost" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#fff">
+          <i data-lucide="book-open" width="16" height="16" aria-hidden="true"></i>
+          Điều Lệ Thi Đấu
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ════════════════════════════════════════════════════════════ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="footer__logo">
+          <div class="footer__logo-icon" aria-hidden="true">H</div>
+          <span class="footer__logo-text">HANOI <span>SUPER</span> LEAGUE</span>
+        </div>
+        <p class="footer__desc">
+          Hệ thống quản lý giải bóng bàn Hà Nội chuyên nghiệp. Thi đấu theo Điều Lệ v1.3, xếp hạng 12 cấp bậc (C1–H2), cập nhật điểm real-time.
+        </p>
+        <div class="footer__socials" style="margin-top:20px">
+          <a href="#" class="footer__social" aria-label="Facebook">
+            <i data-lucide="facebook" width="16" height="16" aria-hidden="true"></i>
+          </a>
+          <a href="#" class="footer__social" aria-label="YouTube">
+            <i data-lucide="youtube" width="16" height="16" aria-hidden="true"></i>
+          </a>
+          <a href="#" class="footer__social" aria-label="Instagram">
+            <i data-lucide="instagram" width="16" height="16" aria-hidden="true"></i>
+          </a>
+          <a href="#" class="footer__social" aria-label="TikTok">
+            <i data-lucide="video" width="16" height="16" aria-hidden="true"></i>
+          </a>
+        </div>
+      </div>
+
+      <nav aria-label="Giải đấu">
+        <div class="footer__col-title">Giải Đấu</div>
+        <ul class="footer__links">
+          <li><a href="#" class="footer__link">Bảng Xếp Hạng Đội</a></li>
+          <li><a href="#" class="footer__link">Xếp Hạng Cầu Thủ</a></li>
+          <li><a href="#" class="footer__link">Lịch Thi Đấu</a></li>
+          <li><a href="#" class="footer__link">Kết Quả Trận Đấu</a></li>
+          <li><a href="#" class="footer__link">Vòng Đấu</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Thông tin">
+        <div class="footer__col-title">Thông Tin</div>
+        <ul class="footer__links">
+          <li><a href="#" class="footer__link">Điều Lệ Thi Đấu v1.3</a></li>
+          <li><a href="#" class="footer__link">Luật Tính Điểm</a></li>
+          <li><a href="#" class="footer__link">Cấp Bậc C1–H2</a></li>
+          <li><a href="#" class="footer__link">Tin Tức & Thông Báo</a></li>
+          <li><a href="#" class="footer__link">Thư Viện Video</a></li>
+        </ul>
+      </nav>
+
+      <nav aria-label="Tài khoản">
+        <div class="footer__col-title">Tài Khoản</div>
+        <ul class="footer__links">
+          <li><a href="#" class="footer__link">Đăng Nhập</a></li>
+          <li><a href="#" class="footer__link">Đăng Ký Cầu Thủ</a></li>
+          <li><a href="#" class="footer__link">Quản Lý Đội</a></li>
+          <li><a href="#" class="footer__link">Hồ Sơ Cá Nhân</a></li>
+          <li><a href="#" class="footer__link">Liên Hệ BĐH</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <span>© 2026 Hanoi Super League · Điều Lệ v1.3 · Mùa Giải 2026</span>
+      <span>Được vận hành bởi Ban Điều Hành Giải Bóng Bàn Hà Nội</span>
+    </div>
+  </div>
+</footer>
+</main>
+
+<!-- ─── Scripts ──────────────────────────────────────────────────────────── -->
+<script>
+  // Init Lucide icons
+  lucide.createIcons();
+
+  // Filter buttons (schedule)
+  document.querySelectorAll('.filter-btn').forEach(btn => {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.filter-btn').forEach(b => {
+        b.classList.remove('active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      this.classList.add('active');
+      this.setAttribute('aria-pressed', 'true');
+    });
+  });
+
+  // Scroll-based fade-up animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Nav scroll effect
+  const nav = document.querySelector('.nav');
+  window.addEventListener('scroll', () => {
+    nav.style.background = window.scrollY > 20
+      ? 'rgba(5,13,31,0.97)'
+      : 'rgba(5,13,31,0.85)';
+  }, { passive: true });
+
+  // Active nav link highlighting
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav__link');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => {
+          link.classList.remove('nav__link--active');
+          if (link.getAttribute('href') === '#' + entry.target.id) {
+            link.classList.add('nav__link--active');
+          }
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => navObserver.observe(s));
+
+  // Respect reduced-motion
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
+  }
+</script>
+</body>
+</html>
