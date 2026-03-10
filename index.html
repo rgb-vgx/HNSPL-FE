@@ -598,6 +598,160 @@
     }
     .footer__social:hover { background: rgba(249,115,22,.12); color: var(--orange); border-color: rgba(249,115,22,.3); }
 
+    /* ─── Statistics Section ────────────────────────────────────────────── */
+    .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+    .chart-full  { grid-column: 1 / -1; }
+
+    /* SVG Line Chart */
+    .line-chart-wrap { position: relative; }
+    .line-chart-svg { width: 100%; height: 220px; display: block; }
+    .chart-legend { display: flex; gap: 20px; margin-top: 12px; flex-wrap: wrap; }
+    .chart-legend-item { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-muted); }
+    .chart-legend-dot { width: 10px; height: 3px; border-radius: 2px; flex-shrink: 0; }
+    .chart-x-labels { display: flex; justify-content: space-between; padding: 4px 8px 0; }
+    .chart-x-labels span { font-size: 10px; color: var(--text-dim); letter-spacing: .04em; }
+
+    /* CSS Bar Chart */
+    .bar-chart { display: flex; flex-direction: column; gap: 12px; padding: 4px 0; }
+    .bar-row { display: flex; align-items: center; gap: 12px; }
+    .bar-row__label { width: 120px; font-size: 12px; color: var(--text-muted); text-align: right; flex-shrink: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .bar-row__track { flex: 1; height: 10px; background: rgba(255,255,255,.06); border-radius: 5px; overflow: hidden; position: relative; }
+    .bar-row__fill { height: 100%; border-radius: 5px; transition: width 800ms cubic-bezier(0.4,0,0.2,1); position: relative; }
+    .bar-row__fill::after { content: attr(data-val); position: absolute; right: -32px; top: 50%; transform: translateY(-50%); font-size: 11px; font-family: 'Russo One', sans-serif; color: var(--text-muted); white-space: nowrap; }
+    .bar-row__val { width: 28px; font-family: 'Russo One', sans-serif; font-size: 13px; color: var(--text-primary); text-align: right; flex-shrink: 0; }
+
+    /* Donut Chart (SVG ring) */
+    .donut-wrap { display: flex; align-items: center; gap: 24px; }
+    .donut-svg { flex-shrink: 0; }
+    .donut-legend { flex: 1; display: flex; flex-direction: column; gap: 10px; }
+    .donut-legend-item { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .donut-legend-left { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text-muted); }
+    .donut-legend-swatch { width: 10px; height: 10px; border-radius: 3px; flex-shrink: 0; }
+    .donut-legend-val { font-family: 'Russo One', sans-serif; font-size: 14px; color: var(--text-primary); }
+    .donut-center-label { font-family: 'Russo One', sans-serif; }
+
+    /* Stat trend chips */
+    .trend-chip { display: inline-flex; align-items: center; gap: 4px; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 100px; }
+    .trend-chip--up   { background: rgba(34,197,94,.12);  color: var(--green); }
+    .trend-chip--down { background: rgba(239,83,80,.1);   color: var(--red-light); }
+
+    @media (max-width: 768px) {
+      .charts-grid { grid-template-columns: 1fr; }
+      .chart-full  { grid-column: 1; }
+      .bar-row__label { width: 80px; font-size: 11px; }
+    }
+
+    /* ─── News Section ───────────────────────────────────────────────────── */
+    .news-layout { display: grid; grid-template-columns: 1fr 380px; gap: 24px; }
+    .news-featured {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-card); overflow: hidden;
+      transition: all 250ms ease; display: flex; flex-direction: column;
+    }
+    .news-featured:hover { border-color: rgba(255,255,255,.15); box-shadow: 0 16px 48px rgba(0,0,0,.4); }
+    .news-featured__img {
+      aspect-ratio: 16/9; background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 40%, rgba(211,47,47,.35) 100%);
+      position: relative; overflow: hidden; flex-shrink: 0;
+      display: flex; align-items: flex-end;
+    }
+    .news-featured__img-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(0deg, rgba(5,13,31,.9) 0%, transparent 60%);
+    }
+    .news-featured__img-score {
+      position: absolute; bottom: 20px; left: 24px; right: 24px; z-index: 1;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .news-featured__match-score {
+      font-family: 'Russo One', sans-serif; font-size: 36px; color: #fff;
+      text-shadow: 0 2px 8px rgba(0,0,0,.5);
+    }
+    .news-featured__match-teams { font-size: 13px; color: rgba(255,255,255,.7); }
+    .news-featured__body { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+    .news-featured__meta { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+    .news-featured__title { font-size: 20px; font-weight: 700; line-height: 1.35; margin-bottom: 12px; }
+    .news-featured__title a { color: var(--text-primary); transition: color var(--transition); }
+    .news-featured__title a:hover { color: var(--orange); }
+    .news-featured__excerpt { font-size: 14px; color: var(--text-muted); line-height: 1.7; flex: 1; margin-bottom: 20px; }
+    .news-featured__footer { display: flex; align-items: center; justify-content: space-between; margin-top: auto; }
+    .news-author { display: flex; align-items: center; gap: 8px; }
+    .news-author__avatar {
+      width: 28px; height: 28px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--navy-mid), var(--red));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 11px; font-weight: 700; color: #fff;
+    }
+    .news-author__name { font-size: 12px; color: var(--text-muted); }
+
+    /* News sidebar list */
+    .news-sidebar { display: flex; flex-direction: column; gap: 16px; }
+    .news-mini-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-card); padding: 16px;
+      display: flex; gap: 14px; transition: all var(--transition);
+      cursor: pointer;
+    }
+    .news-mini-card:hover { border-color: rgba(255,255,255,.15); background: var(--bg-card-2); transform: translateX(4px); }
+    .news-mini-card__thumb {
+      width: 72px; height: 72px; border-radius: 8px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+    }
+    .news-mini-card__body { flex: 1; min-width: 0; }
+    .news-mini-card__title {
+      font-size: 13px; font-weight: 700; line-height: 1.4;
+      margin-bottom: 6px; color: var(--text-primary);
+      display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    }
+    .news-mini-card__meta { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .news-mini-card__date { font-size: 11px; color: var(--text-dim); }
+    .news-mini-card__read { font-size: 11px; color: var(--text-dim); }
+
+    /* News grid (below) */
+    .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+    .news-card {
+      background: var(--bg-card); border: 1px solid var(--border);
+      border-radius: var(--radius-card); overflow: hidden;
+      transition: all 250ms ease;
+    }
+    .news-card:hover { border-color: rgba(249,115,22,.3); transform: translateY(-3px); box-shadow: 0 12px 36px rgba(0,0,0,.4); }
+    .news-card__thumb {
+      height: 120px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; border-bottom: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    .news-card__thumb-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 60%, rgba(211,47,47,.2) 100%);
+    }
+    .news-card__thumb-icon { position: relative; z-index: 1; }
+    .news-card__body { padding: 16px; }
+    .news-card__cat { margin-bottom: 8px; }
+    .news-card__title { font-size: 14px; font-weight: 700; line-height: 1.4; margin-bottom: 8px; }
+    .news-card__title a { color: var(--text-primary); transition: color var(--transition); }
+    .news-card__title a:hover { color: var(--orange); }
+    .news-card__excerpt { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .news-card__footer { display: flex; align-items: center; justify-content: space-between; }
+    .news-card__date { font-size: 11px; color: var(--text-dim); }
+
+    /* Category filters */
+    .cat-badge { font-size: 10px; font-weight: 700; padding: 3px 8px; border-radius: 4px; text-transform: uppercase; letter-spacing: .06em; }
+    .cat--result   { background: rgba(34,197,94,.12);  color: var(--green); }
+    .cat--rule     { background: rgba(249,115,22,.12); color: var(--orange); }
+    .cat--player   { background: rgba(110,168,255,.12); color: #6EA8FF; }
+    .cat--schedule { background: rgba(168,178,195,.1); color: var(--silver); }
+    .cat--announce { background: rgba(211,47,47,.1);   color: var(--red-light); }
+
+    @media (max-width: 1024px) {
+      .news-layout { grid-template-columns: 1fr; }
+      .news-grid   { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .news-grid   { grid-template-columns: 1fr; }
+      .donut-wrap  { flex-direction: column; align-items: flex-start; }
+    }
+
     /* ─── Focus / Accessibility ─────────────────────────────────────────── */
     :focus-visible { outline: 2px solid var(--orange); outline-offset: 3px; border-radius: 4px; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
@@ -619,6 +773,8 @@
     @media (max-width: 768px) {
       :root { --gap-section: 56px; }
       .nav__links    { display: none; }
+      /* KPI strip stacks on mobile */
+      .kpi-strip { grid-template-columns: repeat(2,1fr) !important; }
       .nav__mobile-toggle { display: flex; align-items: center; padding: 8px; color: var(--text-muted); }
       .hero__stats   { gap: 20px; }
       .players-grid  { grid-template-columns: 1fr; }
@@ -1552,6 +1708,479 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ═══ STATISTICS ════════════════════════════════════════════════════════ -->
+<section class="section" id="stats" aria-labelledby="stats-section-title" style="background:rgba(255,255,255,.015);border-top:1px solid var(--border);border-bottom:1px solid var(--border)">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;gap:16px;flex-wrap:wrap">
+      <div class="section-header fade-up" style="margin-bottom:0">
+        <div class="section-header__eyebrow">
+          <div class="section-header__line" aria-hidden="true"></div>
+          <span class="section-header__label">Phân Tích</span>
+        </div>
+        <h2 class="section-header__title" id="stats-section-title">Thống Kê Giải Đấu</h2>
+        <p class="section-header__desc">Hiệu suất theo vòng đấu, tỷ lệ thắng đội và phân tích ván đơn/đôi.</p>
+      </div>
+      <div class="schedule-filters fade-up" style="margin-bottom:0">
+        <button class="filter-btn active" aria-pressed="true">Mùa 2026</button>
+        <button class="filter-btn" aria-pressed="false">Vòng 11</button>
+        <button class="filter-btn" aria-pressed="false">Top 4</button>
+      </div>
+    </div>
+
+    <div class="charts-grid">
+      <!-- ── Line Chart: Cumulative Wins per Round ── -->
+      <div class="card chart-full fade-up">
+        <div class="card__header">
+          <div class="card__header-left">
+            <i data-lucide="trending-up" width="18" height="18" aria-hidden="true" style="color:var(--orange)"></i>
+            <div>
+              <div class="card__title">Tích Lũy Chiến Thắng Theo Vòng</div>
+              <div class="card__subtitle">Top 4 đội — Vòng 1 đến Vòng 11</div>
+            </div>
+          </div>
+          <span class="trend-chip trend-chip--up">
+            <i data-lucide="trending-up" width="11" height="11" aria-hidden="true"></i>Sao Đỏ dẫn đầu
+          </span>
+        </div>
+        <div class="line-chart-wrap" style="padding:20px 20px 0">
+          <!-- Accessible summary -->
+          <p class="sr-only">Biểu đồ đường thể hiện tích lũy số trận thắng của 4 đội hàng đầu qua 11 vòng đấu. Sao Đỏ dẫn đầu với 9 trận thắng, tiếp theo là Hoàng Long và Hoàng Anh với 8 trận, Thanh Long với 6 trận.</p>
+          <svg class="line-chart-svg" viewBox="0 0 720 200" aria-hidden="true" role="presentation" preserveAspectRatio="none">
+            <!-- Grid lines -->
+            <line x1="40" y1="20"  x2="700" y2="20"  stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+            <line x1="40" y1="57"  x2="700" y2="57"  stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+            <line x1="40" y1="94"  x2="700" y2="94"  stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+            <line x1="40" y1="131" x2="700" y2="131" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+            <line x1="40" y1="168" x2="700" y2="168" stroke="rgba(255,255,255,.05)" stroke-width="1"/>
+            <!-- Y Axis labels -->
+            <text x="32" y="24"  font-size="10" fill="rgba(122,139,181,.7)" text-anchor="end">9</text>
+            <text x="32" y="61"  font-size="10" fill="rgba(122,139,181,.7)" text-anchor="end">7</text>
+            <text x="32" y="98"  font-size="10" fill="rgba(122,139,181,.7)" text-anchor="end">5</text>
+            <text x="32" y="135" font-size="10" fill="rgba(122,139,181,.7)" text-anchor="end">3</text>
+            <text x="32" y="172" font-size="10" fill="rgba(122,139,181,.7)" text-anchor="end">1</text>
+            <!-- Area fills -->
+            <!-- Sao Đỏ: 1,1,2,3,4,4,5,6,7,8,9 -->
+            <defs>
+              <linearGradient id="fillSD" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F97316" stop-opacity="0.2"/><stop offset="100%" stop-color="#F97316" stop-opacity="0"/></linearGradient>
+              <linearGradient id="fillHL" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#6EA8FF" stop-opacity="0.15"/><stop offset="100%" stop-color="#6EA8FF" stop-opacity="0"/></linearGradient>
+              <linearGradient id="fillHA" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#A78BFA" stop-opacity="0.12"/><stop offset="100%" stop-color="#A78BFA" stop-opacity="0"/></linearGradient>
+              <linearGradient id="fillTL" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#22C55E" stop-opacity="0.1"/><stop offset="100%" stop-color="#22C55E" stop-opacity="0"/></linearGradient>
+            </defs>
+            <!-- Sao Đỏ area + line (wins: R1=1,R2=2,R3=2,R4=3,R5=4,R6=5,R7=6,R8=7,R9=8,R10=8,R11=9) -->
+            <path d="M 108,168 L 174,150 L 240,150 L 306,131 L 372,113 L 438,94 L 504,76 L 570,57 L 636,39 L 636,39 L 700,20 L 700,190 L 108,190 Z" fill="url(#fillSD)"/>
+            <polyline points="108,168 174,150 240,150 306,131 372,113 438,94 504,76 570,57 636,39 700,20" fill="none" stroke="#F97316" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+            <!-- Hoàng Long (wins: R1=1,R2=1,R3=2,R4=3,R5=3,R6=4,R7=5,R8=6,R9=7,R10=8,R11=8) -->
+            <path d="M 108,168 L 174,168 L 240,150 L 306,131 L 372,131 L 438,113 L 504,94 L 570,76 L 636,57 L 700,39 L 700,190 L 108,190 Z" fill="url(#fillHL)"/>
+            <polyline points="108,168 174,168 240,150 306,131 372,131 438,113 504,94 570,76 636,57 700,39" fill="none" stroke="#6EA8FF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="none"/>
+            <!-- Hoàng Anh (wins: R1=1,R2=2,R3=2,R4=2,R5=3,R6=4,R7=5,R8=6,R9=7,R10=7,R11=8) -->
+            <path d="M 108,168 L 174,150 L 240,150 L 306,150 L 372,131 L 438,113 L 504,94 L 570,76 L 636,57 L 700,57 L 700,190 L 108,190 Z" fill="url(#fillHA)"/>
+            <polyline points="108,168 174,150 240,150 306,150 372,131 438,113 504,94 570,76 636,57 700,57" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="5,3"/>
+            <!-- Thanh Long (wins: R1=0,R2=1,R3=2,R4=2,R5=3,R6=3,R7=4,R8=4,R9=5,R10=5,R11=6) -->
+            <polyline points="108,186 174,168 240,150 306,150 372,131 438,131 504,113 570,113 636,94 700,76" fill="none" stroke="#22C55E" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="3,4"/>
+            <!-- Dots at last point -->
+            <circle cx="700" cy="20"  r="4" fill="#F97316"/>
+            <circle cx="700" cy="39"  r="4" fill="#6EA8FF"/>
+            <circle cx="700" cy="57"  r="4" fill="#A78BFA"/>
+            <circle cx="700" cy="76"  r="4" fill="#22C55E"/>
+          </svg>
+          <div class="chart-x-labels">
+            <span>V1</span><span>V2</span><span>V3</span><span>V4</span><span>V5</span>
+            <span>V6</span><span>V7</span><span>V8</span><span>V9</span><span>V10</span><span>V11</span>
+          </div>
+        </div>
+        <div class="chart-legend" style="padding:16px 20px 20px" role="list">
+          <div class="chart-legend-item" role="listitem"><div class="chart-legend-dot" style="background:#F97316"></div>Sao Đỏ (9W)</div>
+          <div class="chart-legend-item" role="listitem"><div class="chart-legend-dot" style="background:#6EA8FF"></div>Hoàng Long (8W)</div>
+          <div class="chart-legend-item" role="listitem"><div class="chart-legend-dot" style="background:#A78BFA;height:3px;background:repeating-linear-gradient(90deg,#A78BFA 0,#A78BFA 5px,transparent 5px,transparent 8px)"></div>Hoàng Anh (8W)</div>
+          <div class="chart-legend-item" role="listitem"><div class="chart-legend-dot" style="background:repeating-linear-gradient(90deg,#22C55E 0,#22C55E 3px,transparent 3px,transparent 7px)"></div>Thanh Long (6W)</div>
+        </div>
+      </div>
+
+      <!-- ── Bar Chart: Team Win Rate ── -->
+      <div class="card fade-up" style="transition-delay:60ms">
+        <div class="card__header">
+          <div class="card__header-left">
+            <i data-lucide="bar-chart" width="18" height="18" aria-hidden="true" style="color:var(--orange)"></i>
+            <div>
+              <div class="card__title">Tỷ Lệ Thắng Đội</div>
+              <div class="card__subtitle">% ván đơn thắng / tổng ván đã đấu</div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:20px 20px 24px">
+          <p class="sr-only">Biểu đồ thanh ngang tỷ lệ thắng ván đơn: Sao Đỏ 80%, Hoàng Long 72%, Hoàng Anh 70%, Thanh Long 60%, Bạch Long 52%.</p>
+          <div class="bar-chart" role="list">
+            <div class="bar-row" role="listitem" aria-label="Sao Đỏ: 80%">
+              <div class="bar-row__label">Sao Đỏ</div>
+              <div class="bar-row__track">
+                <div class="bar-row__fill" style="width:80%;background:linear-gradient(90deg,#F97316,#D32F2F)"></div>
+              </div>
+              <div class="bar-row__val">80%</div>
+            </div>
+            <div class="bar-row" role="listitem" aria-label="Hoàng Long: 72%">
+              <div class="bar-row__label">Hoàng Long</div>
+              <div class="bar-row__track">
+                <div class="bar-row__fill" style="width:72%;background:linear-gradient(90deg,#6EA8FF,#3B82F6)"></div>
+              </div>
+              <div class="bar-row__val">72%</div>
+            </div>
+            <div class="bar-row" role="listitem" aria-label="Hoàng Anh: 70%">
+              <div class="bar-row__label">Hoàng Anh</div>
+              <div class="bar-row__track">
+                <div class="bar-row__fill" style="width:70%;background:linear-gradient(90deg,#A78BFA,#7C3AED)"></div>
+              </div>
+              <div class="bar-row__val">70%</div>
+            </div>
+            <div class="bar-row" role="listitem" aria-label="Thanh Long: 60%">
+              <div class="bar-row__label">Thanh Long</div>
+              <div class="bar-row__track">
+                <div class="bar-row__fill" style="width:60%;background:linear-gradient(90deg,#22C55E,#16A34A)"></div>
+              </div>
+              <div class="bar-row__val">60%</div>
+            </div>
+            <div class="bar-row" role="listitem" aria-label="Bạch Long: 52%">
+              <div class="bar-row__label">Bạch Long</div>
+              <div class="bar-row__track">
+                <div class="bar-row__fill" style="width:52%;background:linear-gradient(90deg,#94A3B8,#64748B)"></div>
+              </div>
+              <div class="bar-row__val">52%</div>
+            </div>
+            <div class="bar-row" role="listitem" aria-label="Đông Nam: 44%">
+              <div class="bar-row__label">Đông Nam</div>
+              <div class="bar-row__track">
+                <div class="bar-row__fill" style="width:44%;background:linear-gradient(90deg,#FB923C,#C2410C)"></div>
+              </div>
+              <div class="bar-row__val">44%</div>
+            </div>
+            <div class="bar-row" role="listitem" aria-label="Hưng Bình: 38%">
+              <div class="bar-row__label">Hưng Bình</div>
+              <div class="bar-row__track">
+                <div class="bar-row__fill" style="width:38%;background:linear-gradient(90deg,#718096,#4A5568)"></div>
+              </div>
+              <div class="bar-row__val">38%</div>
+            </div>
+            <div class="bar-row" role="listitem" aria-label="Phú Thọ: 26%">
+              <div class="bar-row__label">Phú Thọ</div>
+              <div class="bar-row__track">
+                <div class="bar-row__fill" style="width:26%;background:linear-gradient(90deg,#EF5350,#B71C1C)"></div>
+              </div>
+              <div class="bar-row__val">26%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Donut: Match Type Breakdown ── -->
+      <div class="card fade-up" style="transition-delay:120ms">
+        <div class="card__header">
+          <div class="card__header-left">
+            <i data-lucide="pie-chart" width="18" height="18" aria-hidden="true" style="color:var(--orange)"></i>
+            <div>
+              <div class="card__title">Phân Tích Ván Đấu</div>
+              <div class="card__subtitle">Tổng 1,674 ván toàn giải</div>
+            </div>
+          </div>
+        </div>
+        <div style="padding:24px">
+          <p class="sr-only">Biểu đồ tròn: Đơn nam 71% (1,188 ván), Đôi nam 24% (401 ván), Nghỉ 5% (85 ván).</p>
+          <div class="donut-wrap">
+            <svg class="donut-svg" width="130" height="130" viewBox="0 0 130 130" aria-hidden="true" role="presentation">
+              <!-- Background ring -->
+              <circle cx="65" cy="65" r="50" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="18"/>
+              <!-- Segment 1: Singles 71% = 446.1 / 628 circumference -->
+              <circle cx="65" cy="65" r="50" fill="none" stroke="#F97316" stroke-width="18"
+                stroke-dasharray="266 314" stroke-dashoffset="78.5" transform="rotate(-90 65 65)"/>
+              <!-- Segment 2: Doubles 24% = 150.72 -->
+              <circle cx="65" cy="65" r="50" fill="none" stroke="#6EA8FF" stroke-width="18"
+                stroke-dasharray="75 314" stroke-dashoffset="-188" transform="rotate(-90 65 65)"/>
+              <!-- Segment 3: Rest 5% = 31.4 -->
+              <circle cx="65" cy="65" r="50" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="18"
+                stroke-dasharray="15 314" stroke-dashoffset="-263" transform="rotate(-90 65 65)"/>
+              <!-- Center label -->
+              <text x="65" y="60" text-anchor="middle" font-size="20" font-weight="900" fill="#F0F4FF" font-family="Russo One, sans-serif">1,674</text>
+              <text x="65" y="76" text-anchor="middle" font-size="9" fill="rgba(122,139,181,.8)" font-family="Chakra Petch, sans-serif" letter-spacing="0.5">TỔNG VÁN</text>
+            </svg>
+            <div class="donut-legend" role="list">
+              <div class="donut-legend-item" role="listitem">
+                <div class="donut-legend-left">
+                  <div class="donut-legend-swatch" style="background:#F97316"></div>
+                  Ván Đơn (71%)
+                </div>
+                <div class="donut-legend-val">1,188</div>
+              </div>
+              <div class="donut-legend-item" role="listitem">
+                <div class="donut-legend-left">
+                  <div class="donut-legend-swatch" style="background:#6EA8FF"></div>
+                  Ván Đôi (24%)
+                </div>
+                <div class="donut-legend-val">401</div>
+              </div>
+              <div class="donut-legend-item" role="listitem">
+                <div class="donut-legend-left">
+                  <div class="donut-legend-swatch" style="background:rgba(255,255,255,.15)"></div>
+                  Nghỉ / Bỏ (5%)
+                </div>
+                <div class="donut-legend-val">85</div>
+              </div>
+              <div style="height:1px;background:var(--border);margin:6px 0"></div>
+              <div class="donut-legend-item">
+                <div class="donut-legend-left" style="font-size:11px;color:var(--text-dim)">
+                  <i data-lucide="award" width="12" height="12" aria-hidden="true" style="color:var(--orange)"></i>
+                  Tỷ lệ thắng đơn cao nhất
+                </div>
+                <div class="donut-legend-val" style="font-size:12px;color:var(--orange)">Sao Đỏ</div>
+              </div>
+              <div class="donut-legend-item">
+                <div class="donut-legend-left" style="font-size:11px;color:var(--text-dim)">
+                  <i data-lucide="users" width="12" height="12" aria-hidden="true" style="color:#6EA8FF"></i>
+                  Tỷ lệ thắng đôi cao nhất
+                </div>
+                <div class="donut-legend-val" style="font-size:12px;color:#6EA8FF">Hoàng Anh</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Season KPI strip ── -->
+    <div class="card fade-up" style="padding:0">
+      <div class="kpi-strip" style="display:grid;grid-template-columns:repeat(5,1fr)">
+        <div style="padding:20px 24px;border-right:1px solid var(--border)">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);margin-bottom:8px">Tổng Trận Đấu</div>
+          <div style="display:flex;align-items:baseline;gap:8px">
+            <span style="font-family:'Russo One',sans-serif;font-size:28px">48</span>
+            <span class="trend-chip trend-chip--up" style="font-size:10px">+6 V11</span>
+          </div>
+        </div>
+        <div style="padding:20px 24px;border-right:1px solid var(--border)">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);margin-bottom:8px">Trung Bình Điểm/Trận</div>
+          <div style="display:flex;align-items:baseline;gap:8px">
+            <span style="font-family:'Russo One',sans-serif;font-size:28px;color:var(--orange)">5.8</span>
+            <span class="trend-chip trend-chip--up" style="font-size:10px">+0.3</span>
+          </div>
+        </div>
+        <div style="padding:20px 24px;border-right:1px solid var(--border)">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);margin-bottom:8px">Trận 5-4 (Sát Nút)</div>
+          <div style="display:flex;align-items:baseline;gap:8px">
+            <span style="font-family:'Russo One',sans-serif;font-size:28px;color:#A78BFA">11</span>
+            <span style="font-size:12px;color:var(--text-dim)">23%</span>
+          </div>
+        </div>
+        <div style="padding:20px 24px;border-right:1px solid var(--border)">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);margin-bottom:8px">Cầu Thủ Lên Hạng</div>
+          <div style="display:flex;align-items:baseline;gap:8px">
+            <span style="font-family:'Russo One',sans-serif;font-size:28px;color:var(--green)">14</span>
+            <span class="trend-chip trend-chip--up" style="font-size:10px">V11</span>
+          </div>
+        </div>
+        <div style="padding:20px 24px">
+          <div style="font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--text-dim);margin-bottom:8px">Cầu Thủ Xuống Hạng</div>
+          <div style="display:flex;align-items:baseline;gap:8px">
+            <span style="font-family:'Russo One',sans-serif;font-size:28px;color:var(--red-light)">8</span>
+            <span class="trend-chip trend-chip--down" style="font-size:10px">V11</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══ NEWS ══════════════════════════════════════════════════════════════ -->
+<section class="section" id="news" aria-labelledby="news-title">
+  <div class="container">
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;margin-bottom:40px;gap:16px;flex-wrap:wrap">
+      <div class="section-header fade-up" style="margin-bottom:0">
+        <div class="section-header__eyebrow">
+          <div class="section-header__line" aria-hidden="true"></div>
+          <span class="section-header__label">Bản Tin</span>
+        </div>
+        <h2 class="section-header__title" id="news-title">Tin Tức & Thông Báo</h2>
+        <p class="section-header__desc">Kết quả trận đấu, thông báo BĐH và cập nhật điều lệ mới nhất.</p>
+      </div>
+      <a href="#" class="btn btn--ghost fade-up" style="flex-shrink:0">Xem Tất Cả Bài Viết</a>
+    </div>
+
+    <!-- Featured + Sidebar -->
+    <div class="news-layout fade-up">
+      <!-- Featured Article -->
+      <article class="news-featured" aria-label="Bài viết nổi bật">
+        <div class="news-featured__img" role="img" aria-label="Ảnh trận đấu Sao Đỏ vs Bạch Long">
+          <div class="news-featured__img-overlay" aria-hidden="true"></div>
+          <!-- Decorative sport visualization -->
+          <div aria-hidden="true" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+            <svg width="100%" height="100%" viewBox="0 0 600 280" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+              <!-- Table tennis table -->
+              <rect x="50" y="100" width="500" height="80" rx="4" fill="rgba(0,40,128,.5)" stroke="rgba(255,255,255,.15)" stroke-width="1.5"/>
+              <line x1="300" y1="95" x2="300" y2="185" stroke="rgba(255,255,255,.25)" stroke-width="2"/>
+              <line x1="50" y1="140" x2="550" y2="140" stroke="rgba(255,255,255,.1)" stroke-width="1"/>
+              <!-- Net -->
+              <rect x="295" y="88" width="10" height="104" rx="2" fill="rgba(255,255,255,.3)"/>
+              <!-- Ball arc -->
+              <path d="M 120,130 Q 220,60 300,140 Q 380,220 480,130" fill="none" stroke="rgba(249,115,22,.7)" stroke-width="2" stroke-dasharray="6,4"/>
+              <circle cx="300" cy="140" r="8" fill="#F97316"/>
+              <!-- Score display area -->
+            </svg>
+          </div>
+          <div class="news-featured__img-score">
+            <div>
+              <div class="news-featured__match-teams">Vòng 10 · Sao Đỏ vs Bạch Long</div>
+              <div class="news-featured__match-score">7 – 2</div>
+            </div>
+            <span class="badge badge--win">Kết Thúc</span>
+          </div>
+        </div>
+        <div class="news-featured__body">
+          <div class="news-featured__meta">
+            <span class="cat-badge cat--result">Kết Quả</span>
+            <span style="font-size:12px;color:var(--text-dim);display:flex;align-items:center;gap:4px">
+              <i data-lucide="clock" width="12" height="12" aria-hidden="true"></i>
+              8 Tháng 3, 2026
+            </span>
+            <span style="font-size:12px;color:var(--text-dim);display:flex;align-items:center;gap:4px">
+              <i data-lucide="eye" width="12" height="12" aria-hidden="true"></i>
+              342 lượt xem
+            </span>
+          </div>
+          <h3 class="news-featured__title">
+            <a href="#">Sao Đỏ Đại Thắng 7-2, Tiếp Tục Giữ Vững Ngôi Đầu Bảng Xếp Hạng Vòng 10</a>
+          </h3>
+          <p class="news-featured__excerpt">
+            Với màn trình diễn xuất sắc từ Nguyễn Văn Minh (thắng 3/3 ván đơn), đội Sao Đỏ Hà Nội giành chiến thắng 7-2 trước Bạch Long, qua đó củng cố vị trí dẫn đầu với 24 điểm sau 10 vòng. Cặp đôi Minh–Huy tiếp tục thể hiện sức mạnh ở phần đôi với tỷ số 11-4, 11-3.
+          </p>
+          <div class="news-featured__footer">
+            <div class="news-author">
+              <div class="news-author__avatar" aria-hidden="true">BĐ</div>
+              <span class="news-author__name">Ban Điều Hành</span>
+            </div>
+            <a href="#" class="btn btn--outline" style="padding:7px 14px;font-size:12px">
+              Đọc Tiếp
+              <i data-lucide="arrow-right" width="13" height="13" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+
+      <!-- News Sidebar -->
+      <aside class="news-sidebar" aria-label="Tin tức khác">
+        <article class="news-mini-card" tabindex="0" aria-label="Thông báo đăng ký Vòng 12">
+          <div class="news-mini-card__thumb" aria-hidden="true" style="background:rgba(249,115,22,.1);border-radius:8px;">
+            <i data-lucide="bell" width="28" height="28" style="color:var(--orange)"></i>
+          </div>
+          <div class="news-mini-card__body">
+            <div class="news-mini-card__title">Thông Báo: Đăng Ký Vòng 12 Kết Thúc Ngày 20/03</div>
+            <div class="news-mini-card__meta">
+              <span class="cat-badge cat--announce" style="font-size:9px;padding:2px 6px">Thông Báo</span>
+              <span class="news-mini-card__date">9 Tháng 3, 2026</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-mini-card" tabindex="0" aria-label="Cập nhật điều lệ thi đấu v1.3">
+          <div class="news-mini-card__thumb" aria-hidden="true" style="background:rgba(249,115,22,.1);border-radius:8px;">
+            <i data-lucide="book-open" width="28" height="28" style="color:var(--orange)"></i>
+          </div>
+          <div class="news-mini-card__body">
+            <div class="news-mini-card__title">Cập Nhật Điều Lệ v1.3: Luật Thi Đấu Đôi Mới Áp Dụng Từ Vòng 12</div>
+            <div class="news-mini-card__meta">
+              <span class="cat-badge cat--rule" style="font-size:9px;padding:2px 6px">Điều Lệ</span>
+              <span class="news-mini-card__date">7 Tháng 3, 2026</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-mini-card" tabindex="0" aria-label="Phỏng vấn cầu thủ Nguyễn Văn Minh">
+          <div class="news-mini-card__thumb" aria-hidden="true" style="background:rgba(110,168,255,.1);border-radius:8px;">
+            <i data-lucide="user" width="28" height="28" style="color:#6EA8FF"></i>
+          </div>
+          <div class="news-mini-card__body">
+            <div class="news-mini-card__title">Phỏng Vấn Nguyễn Văn Minh: "Mục Tiêu Của Tôi Là Giữ Vững Hạng H1"</div>
+            <div class="news-mini-card__meta">
+              <span class="cat-badge cat--player" style="font-size:9px;padding:2px 6px">Cầu Thủ</span>
+              <span class="news-mini-card__date">5 Tháng 3, 2026</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="news-mini-card" tabindex="0" aria-label="Lịch thi đấu vòng 12">
+          <div class="news-mini-card__thumb" aria-hidden="true" style="background:rgba(168,178,195,.08);border-radius:8px;">
+            <i data-lucide="calendar" width="28" height="28" style="color:var(--silver)"></i>
+          </div>
+          <div class="news-mini-card__body">
+            <div class="news-mini-card__title">Lịch Thi Đấu Vòng 12 Chính Thức: 6 Cặp Đấu Hứa Hẹn Kịch Tính</div>
+            <div class="news-mini-card__meta">
+              <span class="cat-badge cat--schedule" style="font-size:9px;padding:2px 6px">Lịch Đấu</span>
+              <span class="news-mini-card__date">6 Tháng 3, 2026</span>
+            </div>
+          </div>
+        </article>
+      </aside>
+    </div>
+
+    <!-- News Grid -->
+    <div class="news-grid fade-up">
+      <article class="news-card" aria-label="Hoàng Long thắng Đông Nam 6-3">
+        <div class="news-card__thumb" aria-hidden="true">
+          <div class="news-card__thumb-overlay"></div>
+          <span class="news-card__thumb-icon"><i data-lucide="swords" width="32" height="32" style="color:rgba(110,168,255,.8)"></i></span>
+        </div>
+        <div class="news-card__body">
+          <div class="news-card__cat"><span class="cat-badge cat--result">Kết Quả</span></div>
+          <h3 class="news-card__title"><a href="#">Hoàng Long FC Đánh Bại Đông Nam 6-3, Leo Lên Vị Trí Thứ 2</a></h3>
+          <p class="news-card__excerpt">Chiến thắng thuyết phục của Hoàng Long với 4 ván đơn thắng liên tiếp trong hiệp một.</p>
+          <div class="news-card__footer">
+            <span class="news-card__date">
+              <i data-lucide="clock" width="11" height="11" aria-hidden="true" style="display:inline;vertical-align:middle;margin-right:3px"></i>
+              7 Tháng 3
+            </span>
+            <a href="#" class="btn btn--ghost" style="padding:4px 10px;font-size:11px">Đọc</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card" aria-label="Tin về cầu thủ trẻ xuất sắc">
+        <div class="news-card__thumb" aria-hidden="true">
+          <div class="news-card__thumb-overlay"></div>
+          <span class="news-card__thumb-icon"><i data-lucide="star" width="32" height="32" style="color:rgba(245,197,24,.7)"></i></span>
+        </div>
+        <div class="news-card__body">
+          <div class="news-card__cat"><span class="cat-badge cat--player">Cầu Thủ</span></div>
+          <h3 class="news-card__title"><a href="#">Trần Đức Anh: Ngôi Sao Đang Lên Của Hoàng Long FC Mùa Giải 2026</a></h3>
+          <p class="news-card__excerpt">Với 25 ván thắng và điểm xếp hạng 1,795 — vị trí số 2 toàn giải — Đức Anh đang đe dọa ngôi vương.</p>
+          <div class="news-card__footer">
+            <span class="news-card__date">
+              <i data-lucide="clock" width="11" height="11" aria-hidden="true" style="display:inline;vertical-align:middle;margin-right:3px"></i>
+              5 Tháng 3
+            </span>
+            <a href="#" class="btn btn--ghost" style="padding:4px 10px;font-size:11px">Đọc</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="news-card" aria-label="Hệ thống tính điểm k-factor">
+        <div class="news-card__thumb" aria-hidden="true">
+          <div class="news-card__thumb-overlay"></div>
+          <span class="news-card__thumb-icon"><i data-lucide="calculator" width="32" height="32" style="color:rgba(249,115,22,.7)"></i></span>
+        </div>
+        <div class="news-card__body">
+          <div class="news-card__cat"><span class="cat-badge cat--rule">Điều Lệ</span></div>
+          <h3 class="news-card__title"><a href="#">Giải Thích Hệ Số K-Factor: Cầu Thủ ≥40 Tuổi Được Áp Dụng K=0.5</a></h3>
+          <p class="news-card__excerpt">BĐH giải thích chi tiết cách tính điểm cá nhân và hệ số k trong Điều Lệ v1.3 chính thức.</p>
+          <div class="news-card__footer">
+            <span class="news-card__date">
+              <i data-lucide="clock" width="11" height="11" aria-hidden="true" style="display:inline;vertical-align:middle;margin-right:3px"></i>
+              4 Tháng 3
+            </span>
+            <a href="#" class="btn btn--ghost" style="padding:4px 10px;font-size:11px">Đọc</a>
+          </div>
+        </div>
+      </article>
+    </div>
+
   </div>
 </section>
 
